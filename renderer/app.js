@@ -19,42 +19,41 @@ let P = null, bankId = null, editing = false, cueIndex = 0, query = '';
 const missing = new Set();
 
 // ======================= Motor de audio =======================
-const ctx = new AudioContext({ latencyHint: 'interactive' });
-/* Cada bus: entrada (fader/mute) → limitador → medidor → salida.
-   El Master sale por el AudioContext (ctx.setSinkId); los buses A–D salen por un
-   MediaStream hacia un <audio> propio con setSinkId, así cada uno va a un dispositivo distinto. */
+/* Cada bus tiene SU PROPIO AudioContext que sale directo a su dispositivo con setSinkId
+   (el mismo mecanismo que el Master). Un sonido enviado a varios buses se reproduce como
+   varias "pistas" sincronizadas (una por bus), sin puentes intermedios entre contextos.
+   Cada bus: entrada (fader/mute) → limitador → medidor → dispositivo. */
 const bus = {};
-function makeBus(id) {
-  const input = ctx.createGain();
-  const limiter = ctx.createDynamicsCompressor();
+function makeBusEngine(id) {
+  const c = new AudioContext({ latencyHint: 'interactive' });
+  const input = c.createGain();
+  const limiter = c.createDynamicsCompressor();
   limiter.threshold.value = -2; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.2;
-  const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
-  const b = { id, input, limiter, analyser, dest: null, out: null, peak: 0, hold: 0 };
-  if (id === 'M') analyser.connect(ctx.destination);
-  else {
-    // El bus sale por su propio AudioContext (mismo mecanismo que el Master: setSinkId),
-    // que recibe el audio del motor principal por un MediaStream
-    b.dest = ctx.createMediaStreamDestination();
-    analyser.connect(b.dest);
-  }
-  bus[id] = b;
-  wireBus(b, true);
+  const analyser = c.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
+  analyser.connect(c.destination);
+  Object.assign(bus[id], { ctx: c, input, limiter, analyser });
+  wireBus(bus[id], P ? P.settings.limiter !== false : true);
+  if (P) applyBus(id, 0.01);
 }
 function wireBus(b, limit) {
+  if (!b.ctx) return;
   try { b.input.disconnect(); b.limiter.disconnect(); } catch {}
   if (limit) b.input.connect(b.limiter).connect(b.analyser); else b.input.connect(b.analyser);
 }
-BUS_IDS.forEach(makeBus);
+BUS_IDS.forEach((id) => { bus[id] = { id, ctx: null, peak: 0, hold: 0 }; });
+makeBusEngine('M');
+const ctx = bus.M.ctx;            // reloj principal (decodificación y medidor de la cabecera)
 const analyser = bus.M.analyser;
 function setLimiter(on) { for (const b of Object.values(bus)) wireBus(b, on); }
 let duck = 1;
 const buffers = new Map(), loading = new Map();
-let voices = [];
+let voices = [];                  // una entrada por pista (sonido × bus); v.gid agrupa las pistas de un mismo disparo
 
 const busCfg = (id) => P.buses.find((b) => b.id === id);
 const padBuses = (pad) => { const l = (pad && Array.isArray(pad.buses) ? pad.buses : ['M']).filter((id) => bus[id]); return l.length ? l : ['M']; };
 function applyBus(id, ramp = 0.05) {
-  const c = busCfg(id), g = bus[id].input.gain, t = ctx.currentTime;
+  const b = bus[id]; if (!b.ctx) return;
+  const c = busCfg(id), g = b.input.gain, t = b.ctx.currentTime;
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
   g.linearRampToValueAtTime(c.mute ? 0 : c.vol * duck, t + ramp);
@@ -67,21 +66,34 @@ async function setBusDevice(id, device, quiet) {
   if (id === 'M') P.settings.outputDeviceId = device;
   const b = bus[id];
   try {
-    if (id === 'M') { if (typeof ctx.setSinkId === 'function') await ctx.setSinkId(device || ''); }
-    else if (device === 'none') { if (b.out) { const o = b.out; b.out = null; await o.close().catch(() => {}); } }
-    else {
-      if (!b.out) {
-        const o = new AudioContext({ latencyHint: 'interactive' });
-        o.createMediaStreamSource(b.dest.stream).connect(o.destination);
-        b.out = o;
-      }
-      await b.out.setSinkId(device || '');
-      if (b.out.state !== 'running') await b.out.resume();
+    if (device === 'none' && id !== 'M') {
+      // Apaga el bus: corta sus pistas y libera el dispositivo
+      voices.filter((v) => v.bus === id).forEach((v) => { v.srcs.forEach((it) => { it.src.onended = null; }); v.srcs = []; removeVoice(v); });
+      if (b.ctx) { const o = b.ctx; b.ctx = null; await o.close().catch(() => {}); }
+    } else {
+      if (!b.ctx) makeBusEngine(id);
+      if (typeof b.ctx.setSinkId !== 'function') throw new Error('esta versión no permite elegir la salida');
+      await b.ctx.setSinkId(device || '');
+      if (b.ctx.state !== 'running') await b.ctx.resume();
+      // Las pistas que ya suenan en otros buses se suman a este bus al instante
+      if (id !== 'M') for (const pad of new Set(voices.map((v) => voicePad(v)))) if (pad && padBuses(pad).includes(id)) applySends(pad);
     }
     if (!quiet) setStatus(`Salida de ${c.name}: ${deviceLabel(device)}`);
-    if (!quiet && id !== 'M' && device !== 'none' && !routedCount(id)) toast(`Listo. Ahora marca “${id}” en los botones (Editar o “+ Categoría abierta”) para que suenen por ${c.name}`);
-  } catch (e) { setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); }
+    if (!quiet && id !== 'M' && device !== 'none' && !routedCount(id)) toast(`Listo. Ahora marca “${id}” en los botones (Editar o “+ Esta categoría”) para que suenen por ${c.name}`);
+  } catch (e) { setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); toast(`⚠ ${c.name}: no se pudo usar esa salida (${e.message})`); }
   save(); renderMixer();
+}
+
+// Tono de prueba directo por un bus (para comprobar que el dispositivo suena)
+async function testBus(id) {
+  const b = bus[id], c = busCfg(id);
+  if (!b.ctx) return toast(`${c.name} no tiene salida: elige un dispositivo primero`);
+  if (b.ctx.state !== 'running') await b.ctx.resume();
+  const t = b.ctx.currentTime + 0.02, o = b.ctx.createOscillator(), g = b.ctx.createGain();
+  o.frequency.value = 880; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.35, t + 0.03); g.gain.setValueAtTime(0.35, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 0.6);
+  o.connect(g).connect(b.input); o.start(t); o.stop(t + 0.65);
+  o.onended = () => { try { g.disconnect(); } catch {} };
+  setStatus(`Tono de prueba por ${c.name} → ${deviceLabel(c.device)}${c.mute ? ' (¡está en MUTE!)' : ''}`);
 }
 
 // Cambia en vivo a qué buses envía un botón (también lo que ya está sonando)
@@ -92,10 +104,18 @@ function setPadBus(pad, id, on) {
   pad.buses = BUS_IDS.filter((x) => cur.has(x));
   applySends(pad); save();
 }
+// Ajusta las pistas de lo que ya suena: abre las de los buses nuevos (en el mismo punto) y cierra las quitadas
 function applySends(pad) {
-  const on = padBuses(pad), t = ctx.currentTime;
-  for (const v of voices.filter((x) => x.padId === pad.id)) {
-    for (const bid of BUS_IDS) { const s = v.sends[bid].gain; s.cancelScheduledValues(t); s.setValueAtTime(s.value, t); s.linearRampToValueAtTime(on.includes(bid) ? 1 : 0, t + 0.04); }
+  const on = padBuses(pad);
+  const groups = new Map();
+  for (const v of voices) if (v.padId === pad.id && !v.stopping) { if (!groups.has(v.gid)) groups.set(v.gid, []); groups.get(v.gid).push(v); }
+  for (const lanes of groups.values()) {
+    for (const v of lanes) if (!on.includes(v.bus)) stopVoice(v, 0.05);
+    const ref = lanes.find((v) => on.includes(v.bus)) || lanes[0];
+    const cur = ref && currentIt(ref);
+    if (!cur) continue;
+    const elapsed = Math.max(0, ref.ctx.currentTime - cur.when);
+    for (const id of on) if (!lanes.some((v) => v.bus === id) && bus[id].ctx) startLane(ref.gid, pad, ref.buf, id, { rep: cur.rep, first: cur.first, skip: elapsed, fadeIn: 0.03 });
   }
   updatePadEl(pad); lastNowSig = ''; changed(); renderMixer();
 }
@@ -120,26 +140,35 @@ const findPad = (id) => allPads().find((p) => p.id === id);
 const bankOf = (pad) => P.banks.find((b) => b.pads.includes(pad));
 const padVoices = (id) => voices.filter((v) => v.padId === id && !v.stopping);
 const voicePad = (v) => findPad(v.padId) || v.pad;
+// Un "disparo" por grupo: para la lista Sonando ahora, el contador y el control remoto
+function voiceGroups() { const m = new Map(); for (const v of voices) { const g = m.get(v.gid); if (!g || (g.stopping && !v.stopping)) m.set(v.gid, v); } return [...m.values()]; }
 
 async function playPad(pad, { forceStart = false } = {}) {
   if (!pad || !pad.file) return;
-  if (ctx.state === 'suspended') await ctx.resume();
   const active = padVoices(pad.id);
   if (!forceStart && pad.mode === 'toggle' && active.length) { active.forEach((v) => stopVoice(v, pad.fadeOut || 0.2)); return; }
   if (pad.mode !== 'overlap') active.forEach((v) => stopVoice(v, 0.03));
   let buf;
   try { buf = await loadBuffer(pad.file); missing.delete(pad.id); }
   catch (e) { missing.add(pad.id); setStatus(`⚠ No se pudo cargar “${pad.name}”: ${e.message}`); renderGrid(); return; }
-  const g = ctx.createGain();
-  // Un envío por bus: los no elegidos quedan en 0 y se pueden abrir en vivo sin cortes
-  const routes = padBuses(pad), sends = {};
-  for (const id of BUS_IDS) { const s = ctx.createGain(); s.gain.value = routes.includes(id) ? 1 : 0; g.connect(s); s.connect(bus[id].input); sends[id] = s; }
-  const v = { vid: uid(), padId: pad.id, pad, buf, gain: g, sends, rep: 1, stopping: false, waiting: false, timer: null, srcs: [] };
-  voices.push(v);
-  const now = ctx.currentTime + 0.01, fi = +pad.fadeIn || 0, vol = +pad.volume;
-  if (fi > 0) { g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + fi); } else g.gain.setValueAtTime(vol, now);
-  playIteration(v, now, true);
+  const routes = padBuses(pad).filter((id) => bus[id].ctx);
+  if (!routes.length) { setStatus(`⚠ “${pad.name}” envía a ${padBuses(pad).join(', ')}, pero ese bus no tiene salida asignada (Salidas)`); toast(`“${pad.name}” va a un bus sin salida: asígnale un dispositivo en Salidas`); return; }
+  const gid = uid();
+  for (const id of routes) startLane(gid, pad, buf, id, { first: true, rep: 1, skip: 0, fadeIn: +pad.fadeIn || 0 });
   changed();
+}
+
+// Crea la pista de un disparo en un bus (en su propio AudioContext)
+function startLane(gid, pad, buf, busId, { first, rep, skip, fadeIn }) {
+  const c = bus[busId].ctx;
+  if (c.state === 'suspended') c.resume();
+  const g = c.createGain(); g.connect(bus[busId].input);
+  const v = { vid: uid(), gid, bus: busId, ctx: c, padId: pad.id, pad, buf, gain: g, rep, stopping: false, waiting: false, timer: null, srcs: [] };
+  voices.push(v);
+  const now = c.currentTime + 0.01, vol = +pad.volume;
+  if (fadeIn > 0) { g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + fadeIn); } else g.gain.setValueAtTime(vol, now);
+  playIteration(v, now, first, rep, skip);
+  return v;
 }
 
 /* Detecta la parte ESTABLE del sonido (por volumen promedio, en ventanas de 10 ms):
@@ -186,21 +215,24 @@ function iterRegion(pad, buf, first) {
   return { a, len: e - a, fullLen: Math.max(e - a, e0 - a) };
 }
 
-/* Crea una vuelta programada en el RELOJ DE AUDIO (precisión de muestra).
+/* Crea una vuelta programada en el RELOJ DE AUDIO de la pista (precisión de muestra).
    La siguiente vuelta se programa en cuanto empieza esta, con una vuelta completa
-   de anticipación: el empalme no depende de temporizadores y no deja huecos. */
-function playIteration(v, when, first, rep = 1) {
-  const pad = voicePad(v), buf = v.buf;
+   de anticipación: el empalme no depende de temporizadores y no deja huecos.
+   skip > 0: la pista entra a mitad de la vuelta (al sumar un bus mientras suena). */
+function playIteration(v, when, first, rep = 1, skip = 0) {
+  const pad = voicePad(v), buf = v.buf, c = v.ctx;
   const { a, len, fullLen } = iterRegion(pad, buf, first);
+  if (skip >= fullLen - 0.02) skip = 0;
+  const vw = when - skip;               // inicio "virtual" de la vuelta (para progreso y empalmes)
   const xf = xfFor(len);
-  const env = ctx.createGain(); env.connect(v.gain);
-  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(env);
-  if (first || (+pad.loopGap || 0) > 0) env.gain.setValueAtTime(1, when);
+  const env = c.createGain(); env.connect(v.gain);
+  const src = c.createBufferSource(); src.buffer = buf; src.connect(env);
+  if (first || skip > 0 || (+pad.loopGap || 0) > 0) env.gain.setValueAtTime(1, when);
   else env.gain.setValueCurveAtTime(FADE_IN, when, xf);
   const fo = +pad.fadeOut || 0;
-  if (!pad.loop && fo > 0 && first) { const fs = Math.max(when + 0.01, when + fullLen - fo); env.gain.setValueAtTime(1, fs); env.gain.linearRampToValueAtTime(0, when + fullLen); }
-  src.start(when, a, fullLen);
-  const it = { src, env, when, len, fullLen, xf, rep, next: null };
+  if (!pad.loop && fo > 0 && first) { const fs = Math.max(when + 0.01, vw + fullLen - fo); env.gain.setValueAtTime(1, fs); env.gain.linearRampToValueAtTime(0, vw + fullLen); }
+  src.start(when, a + skip, fullLen - skip);
+  const it = { src, env, when: vw, len, fullLen, xf, rep, first, next: null };
   v.srcs.push(it);
   src.onended = () => {
     v.srcs = v.srcs.filter((x) => x !== it);
@@ -209,36 +241,36 @@ function playIteration(v, when, first, rep = 1) {
   };
   // Al empezar esta vuelta se deja lista la siguiente
   clearTimeout(v.timer);
-  v.timer = setTimeout(() => queueNext(v, it), Math.max(0, (when - ctx.currentTime) * 1000));
+  v.timer = setTimeout(() => queueNext(v, it), Math.max(0, (when - c.currentTime) * 1000));
   return it;
 }
 
 function queueNext(v, it) {
   if (v.stopping || it.next || !v.srcs.includes(it)) return;
-  const pad = voicePad(v), count = +pad.loopCount || 0, gap = +pad.loopGap || 0;
+  const pad = voicePad(v), count = +pad.loopCount || 0, gap = +pad.loopGap || 0, c = v.ctx;
   if (!pad || !pad.loop || (count > 0 && it.rep >= count)) return;
   let at;
   if (gap > 0) at = it.when + it.len + gap;                // pausa elegida por el usuario
   else {
-    at = Math.max(it.when + it.len - it.xf, ctx.currentTime + 0.02, it.when + it.xf + 0.001); // empalme con fundido cruzado
+    at = Math.max(it.when + it.len - it.xf, c.currentTime + 0.02, it.when + it.xf + 0.001); // empalme con fundido cruzado
     holdAt(it.env.gain, at);
     it.env.gain.setValueCurveAtTime(FADE_OUT, at, it.xf);
   }
-  at = Math.max(at, ctx.currentTime + 0.02);
+  at = Math.max(at, c.currentTime + 0.02);
   if (gap > 0) { it.env.gain.cancelScheduledValues(it.when + it.len); it.env.gain.setValueAtTime(0, it.when + it.len); }
   it.next = playIteration(v, at, false, it.rep + 1);
   changed();
 }
 
 // Vuelta que está sonando ahora (la última que ya empezó)
-function currentIt(v, t = ctx.currentTime) {
+function currentIt(v, t = v.ctx.currentTime) {
   let cur = null;
   for (const it of v.srcs) if (it.when <= t + 0.001 && (!cur || it.when > cur.when)) cur = it;
   return cur || v.srcs[0];
 }
 
 function removeVoice(v) {
-  clearTimeout(v.timer); try { v.gain.disconnect(); for (const s of Object.values(v.sends || {})) s.disconnect(); } catch {}
+  clearTimeout(v.timer); try { v.gain.disconnect(); } catch {}
   voices = voices.filter((x) => x !== v);
   // Las canciones largas ocupan mucha memoria: se liberan al terminar
   const f = v.pad && v.pad.file;
@@ -251,7 +283,7 @@ function stopVoice(v, fade = 0) {
   v.stopping = true;
   clearTimeout(v.timer);
   if (!v.srcs.length) return removeVoice(v);
-  const t = ctx.currentTime;
+  const t = v.ctx.currentTime;
   try {
     v.gain.gain.cancelScheduledValues(t);
     v.gain.gain.setValueAtTime(v.gain.gain.value, t);
@@ -260,6 +292,7 @@ function stopVoice(v, fade = 0) {
   } catch { removeVoice(v); }
   changed();
 }
+const stopGroup = (gid, fade) => voices.filter((v) => v.gid === gid).forEach((v) => stopVoice(v, fade));
 
 function stopAll(fade) {
   const f = fade === undefined ? +P.settings.stopFade : fade;
@@ -270,8 +303,8 @@ function stopAll(fade) {
 
 function toggleLoop(pad) {
   pad.loop = !pad.loop;
-  const t = ctx.currentTime;
   for (const v of padVoices(pad.id)) {
+    const t = v.ctx.currentTime;
     const cur = currentIt(v, t);
     if (!pad.loop) {
       // Quita las vueltas futuras ya programadas y deja terminar la actual con naturalidad
@@ -309,7 +342,7 @@ function renderMixer() {
     const known = opts.some(([v]) => v === c.device);
     s.innerHTML = `<div class="strip-head"><span class="bus-tag" aria-hidden="true">${c.id}</span><input class="bus-name" aria-label="Nombre del bus ${c.id}"></div>
       <select class="bus-out" aria-label="Dispositivo de salida de ${esc(c.name)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}${known ? '' : `<option value="${esc(c.device)}">Dispositivo no conectado</option>`}</select>
-      <div class="strip-ctl"><button class="mute${c.mute ? ' on' : ''}" aria-pressed="${!!c.mute}" title="Silenciar ${esc(c.name)}">MUTE</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen de ${esc(c.name)}"><span class="bus-val">${pct(c.vol)}</span></div>
+      <div class="strip-ctl"><button class="mute${c.mute ? ' on' : ''}" aria-pressed="${!!c.mute}" title="Silenciar ${esc(c.name)}">MUTE</button><button class="test" title="Suena un tono corto por esta salida">Probar</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen de ${esc(c.name)}"><span class="bus-val">${pct(c.vol)}</span></div>
       <div class="meter" aria-hidden="true"><i></i><b></b></div>
       ${c.id === 'M' ? '' : `<div class="strip-foot"><span class="routed${routedCount(c.id) ? '' : ' warn'}">${routedCount(c.id) ? `${routedCount(c.id)} botón(es)` : 'Sin botones'}</span><button class="link send-cat" title="Envía a este bus todos los botones de la categoría abierta (otro clic lo quita)">+ Esta categoría</button></div>`}`;
     const name = s.querySelector('.bus-name'); name.value = c.name;
@@ -321,6 +354,7 @@ function renderMixer() {
     r.oninput = () => { c.vol = +r.value; s.querySelector('.bus-val').textContent = pct(c.vol); applyBus(c.id); if (c.id === 'M') syncMasterUI(); save(); };
     r.onchange = () => { box.dataset.sig = ''; };
     s.querySelector('.mute').onclick = () => { c.mute = !c.mute; applyBus(c.id); save(); renderMixer(); };
+    s.querySelector('.test').onclick = () => testBus(c.id);
     const sc = s.querySelector('.send-cat');
     if (sc) sc.onclick = () => {
       const bk = curBank(); const on = bk.pads.every((p) => padBuses(p).includes(c.id));
@@ -345,8 +379,8 @@ function drawMeters() {
   const now = performance.now();
   for (const id of BUS_IDS) {
     const b = bus[id], el = document.querySelector(`.strip[data-bus="${id}"] .meter`); if (!el) continue;
-    b.analyser.getFloatTimeDomainData(tdata);
-    let pk = 0; for (let i = 0; i < tdata.length; i++) { const a = Math.abs(tdata[i]); if (a > pk) pk = a; }
+    let pk = 0;
+    if (b.ctx) { b.analyser.getFloatTimeDomainData(tdata); for (let i = 0; i < tdata.length; i++) { const a = Math.abs(tdata[i]); if (a > pk) pk = a; } }
     const lvl = pk > 0 ? Math.max(0, Math.min(1, (20 * Math.log10(pk) + 60) / 60)) : 0;
     b.peak = Math.max(lvl, b.peak - 0.02);
     if (lvl >= b.hold) { b.hold = lvl; b.holdT = now; } else if (now - (b.holdT || 0) > 1200) b.hold = Math.max(lvl, b.hold - 0.01);
@@ -601,7 +635,8 @@ function renderPhrases() {
 }
 
 // ======================= Animación por cuadro =======================
-function voiceProgress(v, t) {
+function voiceProgress(v) {
+  const t = v.ctx.currentTime;
   const pad = voicePad(v) || {};
   const cur = currentIt(v, t);
   if (!cur) return { prog: 0, label: '' };
@@ -612,11 +647,11 @@ function voiceProgress(v, t) {
   return { prog: Math.min(1, el / d), label: '-' + fmt(Math.max(0, d - el)) + reps };
 }
 function tickPads() {
-  const t = ctx.currentTime, byPad = new Map();
+  const byPad = new Map();
   for (const v of voices) if (!byPad.has(v.padId) || !v.stopping) byPad.set(v.padId, v);
   document.querySelectorAll('.pad[data-id]').forEach((el) => {
     const v = byPad.get(el.dataset.id);
-    const pr = v ? voiceProgress(v, t) : null;
+    const pr = v ? voiceProgress(v) : null;
     el.classList.toggle('playing', !!v && !pr.waiting);
     el.classList.toggle('waiting', !!v && !!pr.waiting);
     el.querySelector('.prog i').style.width = v ? (pr.prog * 100).toFixed(1) + '%' : '0';
@@ -624,31 +659,31 @@ function tickPads() {
 }
 let lastNowSig = '', lastPlayingBanks = '';
 function tick() {
-  const t = ctx.currentTime;
   tickPads();
-  document.body.classList.toggle('has-playing', voices.length > 0);
-  const sig = voices.map((v) => v.vid + v.stopping).join();
+  const groups = voiceGroups();
+  document.body.classList.toggle('has-playing', groups.length > 0);
+  const sig = groups.map((v) => v.gid + v.stopping).join();
   const list = $('nowList');
   if (sig !== lastNowSig) {
     lastNowSig = sig;
-    $('nowCount').textContent = voices.length ? `(${voices.length})` : '';
-    list.innerHTML = voices.length ? '' : '<div class="empty-now">Nada en reproducción</div>';
-    for (const v of voices) {
+    $('nowCount').textContent = groups.length ? `(${groups.length})` : '';
+    list.innerHTML = groups.length ? '' : '<div class="empty-now">Nada en reproducción</div>';
+    for (const v of groups) {
       const pad = voicePad(v) || { name: '?' }; const bk = findPad(v.padId) && bankOf(pad);
       const d = document.createElement('div');
-      d.className = 'it'; d.dataset.vid = v.vid;
+      d.className = 'it'; d.dataset.gid = v.gid;
       d.style.setProperty('--c', pad.color || (bk ? bankColor(bk) : '#ffce00'));
       d.innerHTML = `${svgIcon(pad.icon || guessIcon(pad.name, bk ? bk.name : ''))}<span class="n">${esc(pad.name)}${v.stopping ? ' <small class="muted">· desvaneciendo</small>' : ''}</span><span class="t"></span><button class="stop" title="Detener con desvanecido" aria-label="Detener ${esc(pad.name)}"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><div class="bar"><i></i></div>${findPad(v.padId) ? `<div class="routes"><span>Salidas</span>${busToggles(pad)}</div>` : ''}`;
-      d.querySelector('.stop').onclick = () => stopVoice(v, Math.max(0.4, +pad.fadeOut || 0));
+      d.querySelector('.stop').onclick = () => stopGroup(v.gid, Math.max(0.4, +pad.fadeOut || 0));
       d.querySelectorAll('.bt').forEach((b) => b.onclick = () => setPadBus(pad, b.dataset.bus, !b.classList.contains('on')));
       list.appendChild(d);
     }
     const pb = voices.map((v) => { const p = findPad(v.padId); return p && bankOf(p) ? bankOf(p).id : ''; }).sort().join();
     if (pb !== lastPlayingBanks) { lastPlayingBanks = pb; document.querySelectorAll('.cat[data-id]').forEach((c) => c.classList.toggle('playing', pb.includes(c.dataset.id))); }
   }
-  for (const v of voices) {
-    const d = list.querySelector(`[data-vid="${v.vid}"]`); if (!d) continue;
-    const p = voiceProgress(v, t);
+  for (const v of groups) {
+    const d = list.querySelector(`[data-gid="${v.gid}"]`); if (!d) continue;
+    const p = voiceProgress(v);
     d.querySelector('.t').textContent = p.label;
     d.querySelector('.bar i').style.width = (p.prog * 100) + '%';
   }
@@ -878,8 +913,7 @@ async function syncGlobalHotkeys() {
 // ======================= Control remoto =======================
 let remoteOn = false, lastRemote = 0, remoteTimer = null;
 function remoteState() {
-  const t = ctx.currentTime;
-  const playing = voices.filter((v) => !v.stopping && findPad(v.padId)).map((v) => ({ padId: v.padId, progress: voiceProgress(v, t).prog }));
+  const playing = voiceGroups().filter((v) => !v.stopping && findPad(v.padId)).map((v) => ({ padId: v.padId, progress: voiceProgress(v).prog }));
   const next = P.cueList[cueIndex] && findPad(P.cueList[cueIndex].padId);
   return { banks: P.banks.map((b) => ({ id: b.id, name: bankLabel(b), pads: b.pads.map((p) => ({ id: p.id, name: p.name, color: p.color || bankColor(b), hotkey: p.hotkey, loop: !!p.loop, loopCount: +p.loopCount || 0 })) })), playing, cue: next ? `${cueIndex + 1}. ${next.name}` : null };
 }
