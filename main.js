@@ -137,11 +137,11 @@ function importFiles(paths) {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1480, height: 900, minWidth: 1100, minHeight: 660,
-    backgroundColor: '#07070f', title: `Mindalae UPEC ${app.getVersion()}`,
+    width: 1480, height: 900, minWidth: 380, minHeight: 560,
+    backgroundColor: '#07120d', title: `Mindalae UPEC ${app.getVersion()}`,
     icon: path.join(__dirname, 'assets', 'icon.png'),
     autoHideMenuBar: true,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
   win.removeMenu();
   win.on('page-title-updated', (e) => e.preventDefault());

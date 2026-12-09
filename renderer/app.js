@@ -1,9 +1,15 @@
 'use strict';
-/* Mindalae UPEC — interfaz neón y motor de audio */
+/* Mindalae UPEC — interfaz institucional y motor de audio con buses de salida */
 const $ = (id) => document.getElementById(id);
-const COLORS = ['#ff3b8d', '#ec4899', '#a855f7', '#7c5cff', '#4f8cff', '#22d3ee', '#22e39b', '#a3e635', '#ffcc33', '#ff9f43', '#ff5e57', '#f8fafc'];
+const COLORS = ['#ffce00', '#f5b21b', '#ffa726', '#ef5350', '#ec407a', '#ab47bc', '#7e57c2', '#5c6bc0', '#42a5f5', '#26c6da', '#26a69a', '#66bb6a', '#9ccc65', '#eceff1'];
 const AUTO_KEYS = '1234567890QWERTYUIOPASDFGHJKLZXCVBNM'.split('');
-const BANK_COLORS = { 'Aplausos y público': '#4f8cff', 'Concurso': '#22e39b', 'Redobles y remates': '#ff5e57', 'Ceremonia': '#ffcc33', 'Transiciones radio': '#a855f7', 'Ráfagas musicales': '#22d3ee', 'Comedia': '#ff9f43', 'Bocinas y alertas': '#ff3b8d', 'Fondos (bucle)': '#7c5cff', 'Música: Entradas': '#ffcc33', 'Música: Suspenso': '#9b6bff', 'Música: Romántica': '#ff4fa3', 'Música: Feliz': '#4ade80', 'Música: Emotiva': '#60a5fa', 'Música: Divertida': '#ff8a4c', 'Música: Ambiente': '#2dd4bf' };
+const BANK_COLORS = { 'Aplausos y público': '#42a5f5', 'Concurso': '#66bb6a', 'Redobles y remates': '#ef5350', 'Ceremonia': '#ffce00', 'Transiciones radio': '#ab47bc', 'Ráfagas musicales': '#26c6da', 'Comedia': '#ffa726', 'Bocinas y alertas': '#ec407a', 'Fondos (bucle)': '#7e57c2', 'Música: Entradas': '#f5b21b', 'Música: Suspenso': '#9575cd', 'Música: Romántica': '#f06292', 'Música: Feliz': '#9ccc65', 'Música: Emotiva': '#64b5f6', 'Música: Divertida': '#ffb74d', 'Música: Ambiente': '#4db6ac' };
+// Colores de la versión anterior (neón): si un botón aún los tiene, se pasa a la paleta nueva
+const OLD_BANK_COLORS = { 'Aplausos y público': '#4f8cff', 'Concurso': '#22e39b', 'Redobles y remates': '#ff5e57', 'Ceremonia': '#ffcc33', 'Transiciones radio': '#a855f7', 'Ráfagas musicales': '#22d3ee', 'Comedia': '#ff9f43', 'Bocinas y alertas': '#ff3b8d', 'Fondos (bucle)': '#7c5cff', 'Música: Entradas': '#ffcc33', 'Música: Suspenso': '#9b6bff', 'Música: Romántica': '#ff4fa3', 'Música: Feliz': '#4ade80', 'Música: Emotiva': '#60a5fa', 'Música: Divertida': '#ff8a4c', 'Música: Ambiente': '#2dd4bf' };
+// Buses de salida (como en vMix): Master + A–D, cada uno a un dispositivo de audio distinto
+const BUS_IDS = ['M', 'A', 'B', 'C', 'D'];
+const BUS_COLORS = { M: '#ffce00', A: '#4fc3f7', B: '#81c784', C: '#f48fb1', D: '#b39ddb' };
+const DEFAULT_BUSES = () => BUS_IDS.map((id) => ({ id, name: id === 'M' ? 'Master' : 'Bus ' + id, device: id === 'M' ? '' : 'none', vol: 1, mute: false }));
 const uid = () => Math.random().toString(36).slice(2, 10);
 const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -14,25 +20,74 @@ const missing = new Set();
 
 // ======================= Motor de audio =======================
 const ctx = new AudioContext({ latencyHint: 'interactive' });
-const masterGain = ctx.createGain();
-const limiter = ctx.createDynamicsCompressor();
-limiter.threshold.value = -2; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.2;
-const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
-function setLimiter(on) {
-  try { masterGain.disconnect(); limiter.disconnect(); } catch {}
-  if (on) masterGain.connect(limiter).connect(analyser); else masterGain.connect(analyser);
+/* Cada bus: entrada (fader/mute) → limitador → medidor → salida.
+   El Master sale por el AudioContext (ctx.setSinkId); los buses A–D salen por un
+   MediaStream hacia un <audio> propio con setSinkId, así cada uno va a un dispositivo distinto. */
+const bus = {};
+function makeBus(id) {
+  const input = ctx.createGain();
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -2; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.2;
+  const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
+  const b = { id, input, limiter, analyser, el: null, peak: 0, hold: 0 };
+  if (id === 'M') analyser.connect(ctx.destination);
+  else {
+    const dest = ctx.createMediaStreamDestination();
+    analyser.connect(dest);
+    b.el = new Audio(); b.el.srcObject = dest.stream;
+  }
+  bus[id] = b;
+  wireBus(b, true);
 }
-analyser.connect(ctx.destination);
-setLimiter(true);
+function wireBus(b, limit) {
+  try { b.input.disconnect(); b.limiter.disconnect(); } catch {}
+  if (limit) b.input.connect(b.limiter).connect(b.analyser); else b.input.connect(b.analyser);
+}
+BUS_IDS.forEach(makeBus);
+const analyser = bus.M.analyser;
+function setLimiter(on) { for (const b of Object.values(bus)) wireBus(b, on); }
 let duck = 1;
 const buffers = new Map(), loading = new Map();
 let voices = [];
 
-function applyMaster(ramp = 0.05) {
-  const t = ctx.currentTime;
-  masterGain.gain.cancelScheduledValues(t);
-  masterGain.gain.setValueAtTime(masterGain.gain.value, t);
-  masterGain.gain.linearRampToValueAtTime(P.settings.master * duck, t + ramp);
+const busCfg = (id) => P.buses.find((b) => b.id === id);
+const padBuses = (pad) => { const l = (pad && Array.isArray(pad.buses) ? pad.buses : ['M']).filter((id) => bus[id]); return l.length ? l : ['M']; };
+function applyBus(id, ramp = 0.05) {
+  const c = busCfg(id), g = bus[id].input.gain, t = ctx.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(c.mute ? 0 : c.vol * duck, t + ramp);
+}
+function applyMaster(ramp = 0.05) { BUS_IDS.forEach((id) => applyBus(id, ramp)); }
+
+// Asigna el dispositivo físico de un bus ('' = predeterminada del sistema, 'none' = sin salida)
+async function setBusDevice(id, device, quiet) {
+  const c = busCfg(id); c.device = device;
+  if (id === 'M') P.settings.outputDeviceId = device;
+  const b = bus[id];
+  try {
+    if (id === 'M') { if (typeof ctx.setSinkId === 'function') await ctx.setSinkId(device || ''); }
+    else if (device === 'none') b.el.pause();
+    else { if (typeof b.el.setSinkId === 'function') await b.el.setSinkId(device || ''); await b.el.play(); }
+    if (!quiet) setStatus(`Salida de ${c.name}: ${deviceLabel(device)}`);
+  } catch (e) { setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); }
+  save(); renderMixer();
+}
+
+// Cambia en vivo a qué buses envía un botón (también lo que ya está sonando)
+function setPadBus(pad, id, on) {
+  const cur = new Set(padBuses(pad));
+  if (on) cur.add(id); else cur.delete(id);
+  if (!cur.size) return toast('El botón debe enviar al menos a una salida');
+  pad.buses = BUS_IDS.filter((x) => cur.has(x));
+  applySends(pad); save();
+}
+function applySends(pad) {
+  const on = padBuses(pad), t = ctx.currentTime;
+  for (const v of voices.filter((x) => x.padId === pad.id)) {
+    for (const bid of BUS_IDS) { const s = v.sends[bid].gain; s.cancelScheduledValues(t); s.setValueAtTime(s.value, t); s.linearRampToValueAtTime(on.includes(bid) ? 1 : 0, t + 0.04); }
+  }
+  updatePadEl(pad); lastNowSig = ''; changed();
 }
 
 function loadBuffer(file) {
@@ -66,8 +121,10 @@ async function playPad(pad, { forceStart = false } = {}) {
   try { buf = await loadBuffer(pad.file); missing.delete(pad.id); }
   catch (e) { missing.add(pad.id); setStatus(`⚠ No se pudo cargar “${pad.name}”: ${e.message}`); renderGrid(); return; }
   const g = ctx.createGain();
-  g.connect(masterGain);
-  const v = { vid: uid(), padId: pad.id, pad, buf, gain: g, rep: 1, stopping: false, waiting: false, timer: null, srcs: [] };
+  // Un envío por bus: los no elegidos quedan en 0 y se pueden abrir en vivo sin cortes
+  const routes = padBuses(pad), sends = {};
+  for (const id of BUS_IDS) { const s = ctx.createGain(); s.gain.value = routes.includes(id) ? 1 : 0; g.connect(s); s.connect(bus[id].input); sends[id] = s; }
+  const v = { vid: uid(), padId: pad.id, pad, buf, gain: g, sends, rep: 1, stopping: false, waiting: false, timer: null, srcs: [] };
   voices.push(v);
   const now = ctx.currentTime + 0.01, fi = +pad.fadeIn || 0, vol = +pad.volume;
   if (fi > 0) { g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + fi); } else g.gain.setValueAtTime(vol, now);
@@ -171,7 +228,7 @@ function currentIt(v, t = ctx.currentTime) {
 }
 
 function removeVoice(v) {
-  clearTimeout(v.timer); try { v.gain.disconnect(); } catch {}
+  clearTimeout(v.timer); try { v.gain.disconnect(); for (const s of Object.values(v.sends || {})) s.disconnect(); } catch {}
   voices = voices.filter((x) => x !== v);
   // Las canciones largas ocupan mucha memoria: se liberan al terminar
   const f = v.pad && v.pad.file;
@@ -221,12 +278,70 @@ function toggleLoop(pad) {
   updatePadEl(pad); save(); changed();
 }
 
-async function setOutput(id) {
-  P.settings.outputDeviceId = id;
-  if (typeof ctx.setSinkId === 'function') {
-    try { await ctx.setSinkId(id || ''); setStatus('Salida de audio cambiada'); } catch (e) { setStatus('⚠ No se pudo usar esa salida: ' + e.message); }
+// ======================= Mezclador de salidas (buses) =======================
+let outDevs = [];
+const deviceLabel = (d) => d === 'none' ? 'Sin salida' : d === '' ? 'Predeterminada del sistema' : ((outDevs.find((x) => x.deviceId === d) || {}).label || 'Dispositivo no conectado');
+const pct = (v) => Math.round(v * 100) + '%';
+function fillRange(el) { const min = +el.min || 0, max = +el.max || 1; el.style.setProperty('--p', ((+el.value - min) / (max - min) * 100) + '%'); }
+document.addEventListener('input', (e) => { if (e.target.type === 'range') fillRange(e.target); });
+
+function renderMixer() {
+  const box = $('strips'); if (!box || !P) return;
+  const sig = JSON.stringify([P.buses, outDevs.map((d) => d.deviceId + d.label)]);
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig;
+  box.innerHTML = '';
+  for (const c of P.buses) {
+    const s = document.createElement('div');
+    s.className = 'strip' + (c.device === 'none' || c.mute ? ' off' : ''); s.dataset.bus = c.id;
+    s.style.setProperty('--bus', BUS_COLORS[c.id]);
+    const opts = (c.id === 'M' ? [] : [['none', 'Sin salida (apagado)']]).concat([['', 'Predeterminada del sistema']], outDevs.map((d, i) => [d.deviceId, d.label || 'Salida ' + (i + 1)]));
+    const known = opts.some(([v]) => v === c.device);
+    s.innerHTML = `<div class="strip-head"><span class="bus-tag" aria-hidden="true">${c.id}</span><input class="bus-name" aria-label="Nombre del bus ${c.id}"></div>
+      <select class="bus-out" aria-label="Dispositivo de salida de ${esc(c.name)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}${known ? '' : `<option value="${esc(c.device)}">Dispositivo no conectado</option>`}</select>
+      <div class="strip-ctl"><button class="mute${c.mute ? ' on' : ''}" aria-pressed="${!!c.mute}" title="Silenciar ${esc(c.name)}">MUTE</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen de ${esc(c.name)}"><span class="bus-val">${pct(c.vol)}</span></div>
+      <div class="meter" aria-hidden="true"><i></i><b></b></div>`;
+    const name = s.querySelector('.bus-name'); name.value = c.name;
+    name.onchange = () => { c.name = name.value.trim() || (c.id === 'M' ? 'Master' : 'Bus ' + c.id); save(); renderMixer(); lastNowSig = ''; };
+    name.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') name.blur(); };
+    const sel = s.querySelector('.bus-out'); sel.value = c.device;
+    sel.onchange = () => setBusDevice(c.id, sel.value);
+    const r = s.querySelector('input[type=range]'); r.value = c.vol; fillRange(r);
+    r.oninput = () => { c.vol = +r.value; s.querySelector('.bus-val').textContent = pct(c.vol); applyBus(c.id); if (c.id === 'M') syncMasterUI(); save(); };
+    r.onchange = () => { box.dataset.sig = ''; };
+    s.querySelector('.mute').onclick = () => { c.mute = !c.mute; applyBus(c.id); save(); renderMixer(); };
+    box.appendChild(s);
   }
-  save();
+}
+function syncMasterUI() {
+  const m = busCfg('M'); P.settings.master = m.vol;
+  $('master').value = m.vol; fillRange($('master')); $('masterVal').textContent = pct(m.vol);
+  const r = document.querySelector('.strip[data-bus="M"] input[type=range]');
+  if (r && document.activeElement !== r) { r.value = m.vol; fillRange(r); r.parentNode.querySelector('.bus-val').textContent = pct(m.vol); }
+}
+// Medidores de cada bus (pico con caída lenta, escala en dB de -60 a 0)
+const tdata = new Float32Array(256);
+function drawMeters() {
+  if ($('mixer').hidden) return;
+  const now = performance.now();
+  for (const id of BUS_IDS) {
+    const b = bus[id], el = document.querySelector(`.strip[data-bus="${id}"] .meter`); if (!el) continue;
+    b.analyser.getFloatTimeDomainData(tdata);
+    let pk = 0; for (let i = 0; i < tdata.length; i++) { const a = Math.abs(tdata[i]); if (a > pk) pk = a; }
+    const lvl = pk > 0 ? Math.max(0, Math.min(1, (20 * Math.log10(pk) + 60) / 60)) : 0;
+    b.peak = Math.max(lvl, b.peak - 0.02);
+    if (lvl >= b.hold) { b.hold = lvl; b.holdT = now; } else if (now - (b.holdT || 0) > 1200) b.hold = Math.max(lvl, b.hold - 0.01);
+    el.style.setProperty('--mw', el.clientWidth + 'px');
+    el.querySelector('i').style.width = (b.peak * 100).toFixed(1) + '%';
+    el.querySelector('b').style.left = `calc(${(b.hold * 100).toFixed(1)}% - 2px)`;
+  }
+}
+function toggleMixer(force) {
+  const show = force === undefined ? $('mixer').hidden : force;
+  $('mixer').hidden = !show;
+  $('btnMixer').setAttribute('aria-pressed', String(show));
+  P.settings.mixerOpen = show; save();
+  if (show) renderMixer();
 }
 
 // ======================= Lista de cues =======================
@@ -262,7 +377,7 @@ function speak(text) {
 
 // ======================= Categorías =======================
 const curBank = () => P.banks.find((b) => b.id === bankId) || P.banks[0];
-const bankColor = (b) => b.color || BANK_COLORS[b.name] || (b.pads[0] && b.pads[0].color) || '#a855f7';
+const bankColor = (b) => b.color || BANK_COLORS[b.name] || (b.pads[0] && b.pads[0].color) || '#ffce00';
 const bankIcon = (b) => b.icon || BANK_ICONS[b.name] || 'star';
 const bankLabel = (b) => b.name.replace(/^Música:\s*/, '');
 function bankGroup(b) {
@@ -339,7 +454,7 @@ function renderHead() {
   const music = /^Música/.test(b.name);
   $('bankTitle').textContent = query ? 'Resultados' : bankLabel(b);
   $('bankSub').textContent = query ? `Búsqueda: “${query}”` : `${b.pads.length} ${music ? 'canciones · se repiten en bucle y se detienen con otro clic' : 'sonidos · teclas 1–0 y Q–M'}`;
-  const c = query ? '#a855f7' : bankColor(b);
+  const c = query ? '#ffce00' : bankColor(b);
   document.documentElement.style.setProperty('--bc', c);
 }
 
@@ -375,8 +490,9 @@ function padEl(pad, bk, i, showBank) {
     <span class="lp" title="Bucle (clic para activar/desactivar)">${svgIcon('loop')}</span>
     ${svgIcon(pad.icon || guessIcon(pad.name, bk.name))}
     <span class="nm">${esc(pad.name)}${showBank ? `<span class="bk">${esc(bankLabel(bk))}</span>` : ''}</span>
-    <span class="eq"><b></b><b></b><b></b></span><span class="prog"><i></i></span>`;
+    <span class="busy"></span><span class="eq"><b></b><b></b><b></b></span><span class="prog"><i></i></span>`;
   updateLoopBadge(el, pad);
+  updateBusBadge(el, pad);
   el.querySelector('.lp').addEventListener('click', (e) => { e.stopPropagation(); toggleLoop(pad); });
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('.lp') || !P.settings.animations) return;
@@ -407,7 +523,14 @@ function updateLoopBadge(el, pad) {
   lp.classList.toggle('on', !!pad.loop);
   lp.innerHTML = svgIcon('loop') + (pad.loop && pad.loopCount ? `<span class="n">${pad.loopCount}</span>` : '');
 }
-function updatePadEl(pad) { const el = document.querySelector(`.pad[data-id="${pad.id}"]`); if (el) updateLoopBadge(el, pad); }
+// Muestra a qué buses va el botón solo si no es el envío normal (solo Master)
+function updateBusBadge(el, pad) {
+  const l = padBuses(pad), box = el.querySelector('.busy');
+  box.innerHTML = (l.length === 1 && l[0] === 'M') ? '' : l.map((id) => `<b style="--bus:${BUS_COLORS[id]}">${id}</b>`).join('');
+  box.title = 'Sale por: ' + l.map((id) => busCfg(id).name).join(', ');
+}
+function updatePadEl(pad) { const el = document.querySelector(`.pad[data-id="${pad.id}"]`); if (el) { updateLoopBadge(el, pad); updateBusBadge(el, pad); } }
+const busToggles = (pad) => BUS_IDS.map((id) => `<button class="bt${padBuses(pad).includes(id) ? ' on' : ''}" data-bus="${id}" style="--bus:${BUS_COLORS[id]}" aria-pressed="${padBuses(pad).includes(id)}" title="${esc(busCfg(id).name)}">${id}</button>`).join('');
 
 function flash(id) {
   const el = document.querySelector(`.pad[data-id="${id}"]`);
@@ -495,9 +618,10 @@ function tick() {
       const pad = voicePad(v) || { name: '?' }; const bk = findPad(v.padId) && bankOf(pad);
       const d = document.createElement('div');
       d.className = 'it'; d.dataset.vid = v.vid;
-      d.style.setProperty('--c', pad.color || (bk ? bankColor(bk) : '#a855f7'));
-      d.innerHTML = `${svgIcon(pad.icon || guessIcon(pad.name, bk ? bk.name : ''))}<span class="n">${esc(pad.name)}${v.stopping ? ' <small class="muted">· desvaneciendo</small>' : ''}</span><span class="t"></span><button title="Detener con desvanecido"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><div class="bar"><i></i></div>`;
-      d.querySelector('button').onclick = () => stopVoice(v, Math.max(0.4, +pad.fadeOut || 0));
+      d.style.setProperty('--c', pad.color || (bk ? bankColor(bk) : '#ffce00'));
+      d.innerHTML = `${svgIcon(pad.icon || guessIcon(pad.name, bk ? bk.name : ''))}<span class="n">${esc(pad.name)}${v.stopping ? ' <small class="muted">· desvaneciendo</small>' : ''}</span><span class="t"></span><button class="stop" title="Detener con desvanecido" aria-label="Detener ${esc(pad.name)}"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><div class="bar"><i></i></div>${findPad(v.padId) ? `<div class="routes"><span>Salidas</span>${busToggles(pad)}</div>` : ''}`;
+      d.querySelector('.stop').onclick = () => stopVoice(v, Math.max(0.4, +pad.fadeOut || 0));
+      d.querySelectorAll('.bt').forEach((b) => b.onclick = () => setPadBus(pad, b.dataset.bus, !b.classList.contains('on')));
       list.appendChild(d);
     }
     const pb = voices.map((v) => { const p = findPad(v.padId); return p && bankOf(p) ? bankOf(p).id : ''; }).sort().join();
@@ -510,6 +634,7 @@ function tick() {
     d.querySelector('.bar i').style.width = (p.prog * 100) + '%';
   }
   drawVU();
+  drawMeters();
   if (voices.length) sendRemoteThrottled();
   requestAnimationFrame(tick);
 }
@@ -519,9 +644,10 @@ function drawVU() {
   analyser.getByteFrequencyData(freq);
   const W = vu.width, H = vu.height, n = 22, bw = W / n;
   vctx.clearRect(0, 0, W, H);
-  const g = vctx.createLinearGradient(0, 0, W, 0);
-  g.addColorStop(0, '#4f8cff'); g.addColorStop(0.5, '#a855f7'); g.addColorStop(1, '#ec4899');
-  vctx.fillStyle = g; vctx.shadowColor = '#a855f7'; vctx.shadowBlur = 8;
+  if (vu.offsetParent === null) return; // oculto en pantallas pequeñas
+  const g = vctx.createLinearGradient(0, H, 0, 0);
+  g.addColorStop(0, '#3dd68c'); g.addColorStop(0.6, '#ffce00'); g.addColorStop(1, '#e5484d');
+  vctx.fillStyle = g;
   for (let i = 0; i < n; i++) {
     const idx = Math.floor(Math.pow(i / n, 1.6) * (freq.length * 0.7));
     const val = freq[idx] / 255;
@@ -530,7 +656,7 @@ function drawVU() {
     vctx.globalAlpha = 0.35 + 0.65 * peaks[i];
     vctx.fillRect(i * bw + 2, H - 3 - h, bw - 3, h);
   }
-  vctx.globalAlpha = 1; vctx.shadowBlur = 0;
+  vctx.globalAlpha = 1;
 }
 
 function renderAll() { renderCats(); renderGrid(true); renderCues(); renderPhrases(); sendRemote(); syncGlobalHotkeys(); }
@@ -576,7 +702,7 @@ cueOl.addEventListener('drop', (e) => {
 });
 
 // ======================= Editor de botón =======================
-let edPad = null, edColor = null, edKey = '', edFile = null, edIcon = null;
+let edPad = null, edColor = null, edKey = '', edFile = null, edIcon = null, edBuses = [];
 function openEditor(pad) {
   edPad = pad; const bk = bankOf(pad);
   edColor = pad.color || bankColor(bk); edKey = pad.hotkey || ''; edFile = pad.file; edIcon = pad.icon || guessIcon(pad.name, bk.name);
@@ -602,9 +728,25 @@ function openEditor(pad) {
     s.onclick = () => { edIcon = k; [...$('pIcons').children].forEach((x) => x.classList.toggle('sel', x === s)); };
     $('pIcons').appendChild(s);
   });
+  edBuses = padBuses(pad); renderEdBuses();
+  fillRange($('pVol'));
   syncLoopBox();
   $('dlgPad').showModal();
 }
+function renderEdBuses() {
+  $('pBuses').innerHTML = BUS_IDS.map((id) => { const on = edBuses.includes(id), c = busCfg(id); return `<button type="button" class="bt${on ? ' on' : ''}" data-bus="${id}" style="--bus:${BUS_COLORS[id]}" aria-pressed="${on}" title="${esc(deviceLabel(c.device))}"><b>${id}</b>${esc(c.name)}</button>`; }).join('');
+  $('pBuses').querySelectorAll('.bt').forEach((b) => b.onclick = () => {
+    const id = b.dataset.bus, on = edBuses.includes(id);
+    if (on && edBuses.length === 1) return toast('El botón debe enviar al menos a una salida');
+    edBuses = on ? edBuses.filter((x) => x !== id) : BUS_IDS.filter((x) => x === id || edBuses.includes(x));
+    renderEdBuses();
+  });
+}
+$('pBusAll').onclick = () => {
+  const b = bankOf(edPad); if (!b) return;
+  for (const p of b.pads) if (p !== edPad) { p.buses = [...edBuses]; applySends(p); }
+  renderGrid(); save(); toast(`Salidas ${edBuses.join(' ')} aplicadas a toda la categoría “${bankLabel(b)}”`);
+};
 function syncLoopBox() { $('pLoopCount').disabled = $('pLoopGap').disabled = !$('pLoop').checked; }
 $('pLoop').onchange = syncLoopBox;
 $('pVol').oninput = () => { $('pVolVal').textContent = Math.round($('pVol').value * 100) + '%'; };
@@ -624,6 +766,7 @@ function readEditor(target) {
   target.loop = $('pLoop').checked; target.loopCount = +$('pLoopCount').value || 0; target.loopGap = Math.max(0, +$('pLoopGap').value || 0);
   target.fadeIn = +$('pFadeIn').value || 0; target.fadeOut = +$('pFadeOut').value || 0;
   target.start = +$('pStart').value || 0; target.end = +$('pEnd').value || 0;
+  target.buses = [...edBuses];
 }
 $('pPreview').onclick = () => { const tmp = { ...edPad, id: 'preview' }; readEditor(tmp); voices.filter((v) => v.padId === 'preview').forEach((v) => stopVoice(v, 0.05)); playPad(tmp, { forceStart: true }); };
 $('pCue').onclick = () => { P.cueList.push({ id: uid(), padId: edPad.id }); renderCues(); save(); toast('Añadido a la lista de cues'); };
@@ -643,6 +786,7 @@ $('dlgPad').addEventListener('close', () => {
   voices.filter((v) => v.padId === 'preview').forEach((v) => stopVoice(v, 0.1));
   if ($('dlgPad').returnValue !== 'ok' || !edPad) return;
   readEditor(edPad);
+  applySends(edPad);
   if (edKey) { const other = bankOf(edPad).pads.find((p) => p !== edPad && p.hotkey === edKey); if (other) { other.hotkey = ''; toast(`La tecla ${edKey} se quitó de “${other.name}”`); } }
   edPad.hotkey = edKey;
   missing.delete(edPad.id);
@@ -682,7 +826,9 @@ document.addEventListener('keydown', (e) => {
   const tag = (e.target.tagName || '').toLowerCase();
   if (['input', 'textarea', 'select'].includes(tag) && !['range', 'checkbox'].includes(e.target.type)) return;
   if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; }
+  if (e.code === 'Escape' && document.body.classList.contains('panel-open')) { e.preventDefault(); setPanel(false); return; }
   if (e.code === 'Escape') { e.preventDefault(); stopAll(e.shiftKey ? 0 : undefined); return; }
+  if (e.ctrlKey && e.code === 'KeyM') { e.preventDefault(); toggleMixer(); return; }
   if (e.code === 'Space' && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); go(); return; }
   if (e.ctrlKey && e.code === 'KeyE') { e.preventDefault(); toggleEdit(); return; }
   if (e.ctrlKey && e.code === 'KeyF') { e.preventDefault(); $('search').focus(); $('search').select(); return; }
@@ -698,7 +844,7 @@ document.addEventListener('keydown', (e) => {
 function toggleEdit() {
   editing = !editing;
   document.body.classList.toggle('editing', editing);
-  $('btnEdit').classList.toggle('on', editing);
+  $('btnEdit').setAttribute('aria-pressed', String(editing));
   $('hint').textContent = editing ? 'MODO EDICIÓN · clic = editar · arrastrar = reordenar o mover a otra categoría · Ctrl+E para salir'
     : 'Ctrl+E editar · Espacio GO · Esc detener todo · ∞ bucle en cada botón';
 }
@@ -811,13 +957,18 @@ window.api.onNetChange((i) => {
 });
 
 // ======================= Controles generales =======================
-$('master').oninput = () => { P.settings.master = +$('master').value; $('masterVal').textContent = Math.round(P.settings.master * 100) + '%'; applyMaster(); save(); };
+$('master').oninput = () => { busCfg('M').vol = +$('master').value; syncMasterUI(); applyBus('M'); save(); };
 $('btnStopAll').onclick = (e) => stopAll(e.shiftKey ? 0 : undefined);
 $('btnGo').onclick = go;
 $('btnCuePrev').onclick = () => { cueIndex = Math.max(0, cueIndex - 1); renderCues(); changed(); };
 $('btnCueNext').onclick = () => { cueIndex = Math.min(P.cueList.length, cueIndex + 1); renderCues(); changed(); };
 $('btnEdit').onclick = toggleEdit;
-$('output').onchange = () => setOutput($('output').value);
+$('btnMixer').onclick = () => toggleMixer();
+$('btnMixerClose').onclick = () => toggleMixer(false);
+const setPanel = (on) => { document.body.classList.toggle('panel-open', on); if (on) $('btnPanelClose').focus(); };
+$('btnPanel').onclick = () => setPanel(true);
+$('btnPanelClose').onclick = () => setPanel(false);
+$('scrim').onclick = () => setPanel(false);
 document.querySelectorAll('.tabs2 button').forEach((b) => b.onclick = () => {
   document.querySelectorAll('.tabs2 button').forEach((x) => x.classList.toggle('act', x === b));
   document.querySelectorAll('.tab').forEach((t) => t.hidden = t.id !== 'tab-' + b.dataset.tab);
@@ -874,34 +1025,41 @@ window.api.onBeforeClose(async () => { await saveNow(); window.api.closeReady();
 
 async function listOutputs() {
   try {
-    const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications');
-    $('output').innerHTML = '<option value="">🔈 Salida predeterminada</option>' + devs.map((d, i) => `<option value="${esc(d.deviceId)}">🔈 ${esc(d.label || 'Salida ' + (i + 1))}</option>`).join('');
-    $('output').value = devs.some((d) => d.deviceId === P.settings.outputDeviceId) ? P.settings.outputDeviceId : '';
-  } catch { $('output').innerHTML = '<option value="">🔈 Salida predeterminada</option>'; }
+    outDevs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications');
+  } catch { outDevs = []; }
+  renderMixer();
 }
 navigator.mediaDevices && navigator.mediaDevices.addEventListener('devicechange', listOutputs);
 
-function defaults(x) { return Object.assign({ id: uid(), name: 'Sonido', file: '', color: '', icon: '', hotkey: '', volume: 1, loop: false, loopCount: 0, loopGap: 0, mode: 'restart', fadeIn: 0, fadeOut: 0, start: 0, end: 0 }, x); }
+function defaults(x) { return Object.assign({ id: uid(), name: 'Sonido', file: '', color: '', icon: '', hotkey: '', volume: 1, loop: false, loopCount: 0, loopGap: 0, mode: 'restart', fadeIn: 0, fadeOut: 0, start: 0, end: 0, buses: ['M'] }, x); }
 function normalize(p) {
   p.settings = Object.assign({ master: 1, outputDeviceId: '', stopFade: 1.5, ttsVoice: '', ttsRate: 1, ttsDuck: true, globalHotkeys: false, limiter: true, animations: true }, p.settings || {});
   p.banks = (p.banks && p.banks.length) ? p.banks : [{ id: uid(), name: 'Mis sonidos', pads: [] }];
   for (const b of p.banks) {
     b.id = b.id || uid();
     b.pads = (b.pads || []).map(defaults);
-    // Colores de neón unificados por categoría para la biblioteca incluida
+    // Colores unificados por categoría para la biblioteca incluida
     if (BANK_COLORS[b.name] && !b.neon) { b.pads.forEach((x) => { x.color = BANK_COLORS[b.name]; }); b.neon = true; }
+    // Paleta institucional: solo se cambian los botones que conservan el color neón original
+    if (BANK_COLORS[b.name] && !b.upec) { b.pads.forEach((x) => { if ((x.color || '').toLowerCase() === OLD_BANK_COLORS[b.name]) x.color = BANK_COLORS[b.name]; }); b.upec = true; }
+    b.pads.forEach((x) => { x.buses = padBuses(x); });
   }
+  // Buses: los proyectos anteriores pasan su salida y volumen general al Master
+  const had = Array.isArray(p.buses);
+  p.buses = DEFAULT_BUSES().map((d) => Object.assign(d, (had && p.buses.find((x) => x.id === d.id)) || {}));
+  if (!had) Object.assign(p.buses[0], { device: p.settings.outputDeviceId || '', vol: +p.settings.master || 1 });
   p.cueList = p.cueList || []; p.ttsPhrases = p.ttsPhrases || [];
   return p;
 }
 function initSettingsUI() {
-  $('master').value = P.settings.master; $('masterVal').textContent = Math.round(P.settings.master * 100) + '%';
+  syncMasterUI();
   $('optGlobal').checked = !!P.settings.globalHotkeys; $('optFade').value = P.settings.stopFade;
   $('optLimiter').checked = P.settings.limiter !== false; setLimiter(P.settings.limiter !== false);
   $('optAnim').checked = P.settings.animations !== false; document.body.classList.toggle('noanim', P.settings.animations === false);
-  $('ttsRate').value = P.settings.ttsRate; $('ttsDuck').checked = !!P.settings.ttsDuck;
+  $('ttsRate').value = P.settings.ttsRate; fillRange($('ttsRate')); $('ttsDuck').checked = !!P.settings.ttsDuck;
   applyMaster(0.01);
-  listOutputs().then(() => { if (P.settings.outputDeviceId) setOutput(P.settings.outputDeviceId); });
+  listOutputs().then(() => { for (const c of P.buses) if (c.device !== (c.id === 'M' ? '' : 'none')) setBusDevice(c.id, c.device, true); });
+  $('mixer').hidden = !P.settings.mixerOpen; $('btnMixer').setAttribute('aria-pressed', String(!!P.settings.mixerOpen));
   loadVoices();
   toggleEdit(); toggleEdit();
 }
@@ -924,7 +1082,7 @@ async function preloadAll() {
   requestAnimationFrame(tick);
   preloadAll();
   save();
-  if (migrated) setTimeout(() => toast('¡Nueva versión! Música de fondo, bucles en cada botón y nuevo diseño'), 700);
+  if (migrated || !P.settings.seenBuses) { P.settings.seenBuses = true; setTimeout(() => toast('¡Nueva versión! Nuevo diseño UPEC y salidas de audio independientes (botón Salidas)'), 700); }
   window.__upec = { get P() { return P; }, playPad, stopAll, go, toggleLoop, get voices() { return voices; }, selectBank }; // para pruebas
 })();
 
