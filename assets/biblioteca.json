@@ -1,0 +1,1809 @@
+{
+ "banks": [
+  "Aplausos y público",
+  "Concurso",
+  "Redobles y remates",
+  "Ceremonia",
+  "Transiciones radio",
+  "Ráfagas musicales",
+  "Comedia",
+  "Bocinas y alertas",
+  "Fondos (bucle)",
+  "Música: Entradas",
+  "Música: Suspenso",
+  "Música: Romántica",
+  "Música: Feliz",
+  "Música: Emotiva",
+  "Música: Divertida",
+  "Música: Ambiente"
+ ],
+ "colors": {
+  "Aplausos y público": "#1e88e5",
+  "Concurso": "#43a047",
+  "Redobles y remates": "#e53935",
+  "Ceremonia": "#f2b705",
+  "Transiciones radio": "#8e24aa",
+  "Ráfagas musicales": "#00acc1",
+  "Comedia": "#fb8c00",
+  "Bocinas y alertas": "#d81b60",
+  "Fondos (bucle)": "#3949ab",
+  "Música: Entradas": "#f2b705",
+  "Música: Suspenso": "#7e57c2",
+  "Música: Romántica": "#ec407a",
+  "Música: Feliz": "#66bb6a",
+  "Música: Emotiva": "#42a5f5",
+  "Música: Divertida": "#ff7043",
+  "Música: Ambiente": "#26a69a"
+ },
+ "sounds": [
+  {
+   "bank": "Aplausos y público",
+   "name": "Aplausos de concierto",
+   "file": "Aplausos y publico - Aplausos de concierto.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/applause.ogg",
+   "credit": "Aplausos de concierto: \"Concert audience applause 1\" por thaighaudio — https://freesound.org/people/thaighaudio/sounds/478414/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aplausos",
+   "file": "Aplausos y publico - Aplausos.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/applause.mp3",
+   "credit": "Aplausos: \"applause.mp3\" por Sandermotions — https://freesound.org/people/Sandermotions/sounds/277021/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aplausos y vítores",
+   "file": "Aplausos y publico - Aplausos y vitores.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/applause.ogg",
+   "credit": "Aplausos y vítores: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Ovación con gritos",
+   "file": "Aplausos y publico - Ovacion con gritos.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/cheer.ogg",
+   "credit": "Ovación con gritos: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Celebración grupal 1",
+   "file": "Aplausos y publico - Celebracion grupal 1.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/celebrate group applause clapping yey 1.mp3",
+   "credit": "Celebración grupal 1: \"celebrate group applause clapping yey 1.mp3\" por sonidistapo — https://freesound.org/people/sonidistapo/sounds/395383/ — CC BY 4.0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Celebración grupal 2",
+   "file": "Aplausos y publico - Celebracion grupal 2.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/celebrate group applause clapping yey 2.mp3",
+   "credit": "Celebración grupal 2: \"celebrate group applause clapping yey 2.mp3\" por sonsdebarcelona — https://freesound.org/people/sonsdebarcelona/sounds/221937/ — CC BY 3.0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aplauso corto",
+   "file": "Aplausos y publico - Aplauso corto.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/clap.mp3",
+   "credit": "Aplauso corto: \"Clapping.mp3\" por Camo1018 — https://freesound.org/people/Camo1018/sounds/425663/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aplauso de golf (suave)",
+   "file": "Aplausos y publico - Aplauso de golf suave.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/golf clap.mp3",
+   "credit": "Aplauso de golf (suave): \"golf clap.mp3\" por mattheos — https://freesound.org/people/mattheos/sounds/116769/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "¡Yay! grupo",
+   "file": "Aplausos y publico - Yay grupo.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/yay.mp3",
+   "credit": "¡Yay! grupo: \"Group_Yay_Cheer.wav\" por Stevedrums — https://freesound.org/people/Stevedrums/sounds/393402/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Grito ¡Uuuh!",
+   "file": "Aplausos y publico - Grito Uuuh.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/hoo.mp3",
+   "credit": "Grito ¡Uuuh!: \"whoooo.mp3\" por Topschool — https://freesound.org/people/Topschool/sounds/361074/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Público: gracias",
+   "file": "Aplausos y publico - Publico gracias.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/thank you crowd.mp3",
+   "credit": "Público: gracias: \"thank you crowd.mp3\" por AG3NT_CH33S3 — https://freesound.org/people/AG3NT_CH33S3/sounds/586165/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Público: ¡sí!",
+   "file": "Aplausos y publico - Publico si.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/yes audience.mp3",
+   "credit": "Público: ¡sí!: \"yes audience.mp3\" por unchaz — https://freesound.org/people/unchaz/sounds/150970/ — CC BY 4.0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Risas de público (sitcom)",
+   "file": "Aplausos y publico - Risas de publico sitcom.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/laughter sitcom audience crowd.mp3",
+   "credit": "Risas de público (sitcom): \"laughter sitcom audience crowd.mp3\" por Evil_Ear_Recordings — https://freesound.org/people/Evil_Ear_Recordings/sounds/524775/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Risas con aplausos",
+   "file": "Aplausos y publico - Risas con aplausos.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/laugh.ogg",
+   "credit": "Risas con aplausos: \"Sitcom Laughter with Applause, Small Audience\" por Kinoton — https://freesound.org/people/Kinoton/sounds/371562/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Risa de público",
+   "file": "Aplausos y publico - Risa de publico.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/laugh.ogg",
+   "credit": "Risa de público: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Risa de hombre",
+   "file": "Aplausos y publico - Risa de hombre.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/laugh.mp3",
+   "credit": "Risa de hombre: \"Man's laugh\" por quavosh — https://freesound.org/people/quavosh/sounds/670839/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Risa tierna",
+   "file": "Aplausos y publico - Risa tierna.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/laughter cute.mp3",
+   "credit": "Risa tierna: \"laughter cute.mp3\" por NicknameLarry — https://freesound.org/people/NicknameLarry/sounds/513983/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Ooooh (asombro)",
+   "file": "Aplausos y publico - Ooooh asombro.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/woah.ogg",
+   "credit": "Ooooh (asombro): \"kids_WOAH.wav\" por DesignDean — https://freesound.org/people/DesignDean/sounds/397317/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Público sorprendido",
+   "file": "Aplausos y publico - Publico sorprendido.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/gasp.mp3",
+   "credit": "Público sorprendido: \"Crowd gasp.wav\" por RadioCounseling — https://freesound.org/people/RadioCounseling/sounds/635110/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aww (ternura)",
+   "file": "Aplausos y publico - Aww ternura.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/aww group.mp3",
+   "credit": "Aww (ternura): \"aww group.mp3\" por vahdena — https://freesound.org/people/vahdena/sounds/518860/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Aww (lástima)",
+   "file": "Aplausos y publico - Aww lastima.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/aww pity moan audience.mp3",
+   "credit": "Aww (lástima): \"aww pity moan audience.mp3\" por phmiller42 — https://freesound.org/people/phmiller42/sounds/124996/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Abucheo",
+   "file": "Aplausos y publico - Abucheo.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/boo.ogg",
+   "credit": "Abucheo: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Abucheo corto",
+   "file": "Aplausos y publico - Abucheo corto.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/boo.mp3",
+   "credit": "Abucheo corto: \"Voice_Crowd_Small_Expression_Boo_Stereo\" por Nox_Sound — https://freesound.org/people/Nox_Sound/sounds/752707/ — CC0"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Grillos (silencio incómodo)",
+   "file": "Aplausos y publico - Grillos silencio incomodo.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/crickets bad joke.mp3",
+   "credit": "Grillos (silencio incómodo): \"crickets bad joke.mp3\" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/69439/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Aplausos y público",
+   "name": "Grillos 2",
+   "file": "Aplausos y publico - Grillos 2.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/crickets.ogg",
+   "credit": "Grillos 2: \"cricket2.wav\" por lezaarth — https://freesound.org/people/lezaarth/sounds/242046/ — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Respuesta correcta",
+   "file": "Concurso - Respuesta correcta.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/ding.ogg",
+   "credit": "Respuesta correcta: \"Correct.mp3\" por LittleRainySeasons — https://freesound.org/people/LittleRainySeasons/sounds/335908/ — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Correcto (ding)",
+   "file": "Concurso - Correcto ding.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/ding.ogg",
+   "credit": "Correcto (ding): paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Campanita",
+   "file": "Concurso - Campanita.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/ding bell.mp3",
+   "credit": "Campanita: \"ding bell.mp3\" por 5ro4 — https://freesound.org/people/5ro4/sounds/611113/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Respuesta incorrecta",
+   "file": "Concurso - Respuesta incorrecta.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/buzzer.ogg",
+   "credit": "Respuesta incorrecta: \"Wrong Answer\" por -Andreas — https://freesound.org/people/-Andreas/sounds/648462/ — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Chicharra de error",
+   "file": "Concurso - Chicharra de error.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/wrong-buzzer.ogg",
+   "credit": "Chicharra de error: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Chicharra larga",
+   "file": "Concurso - Chicharra larga.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/buzzer.mp3",
+   "credit": "Chicharra larga: \"buzzer.mp3\" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/54047/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "¡Tadá!",
+   "file": "Concurso - Tada.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/tada.ogg",
+   "credit": "¡Tadá!: \"Tada Fanfare A\" por plasterbrain — https://freesound.org/people/plasterbrain/sounds/397355/ — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "¡Tadá! 2",
+   "file": "Concurso - Tada 2.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/tada.ogg",
+   "credit": "¡Tadá! 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Ganador",
+   "file": "Concurso - Ganador.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/you-win.ogg",
+   "credit": "Ganador: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Jingle ganador",
+   "file": "Concurso - Jingle ganador.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/winning jingle.mp3",
+   "credit": "Jingle ganador: \"winning jingle.mp3\" por unadamlar — https://freesound.org/people/unadamlar/sounds/341985/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Jingle de victoria",
+   "file": "Concurso - Jingle de victoria.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/game win jingle.mp3",
+   "credit": "Jingle de victoria: \"game win jingle.mp3\" por elijahdanie — https://freesound.org/people/elijahdanie/sounds/487436/ — CC BY 3.0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Trombón triste",
+   "file": "Concurso - Trombon triste.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/sad-trombone.ogg",
+   "credit": "Trombón triste: \"wah wah sad trombone.wav\" por kirbydx — https://freesound.org/people/kirbydx/sounds/175409/ — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Trombón triste 2",
+   "file": "Concurso - Trombon triste 2.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/fail game over wah wah sad trombone.mp3",
+   "credit": "Trombón triste 2: \"fail game over wah wah sad trombone.mp3\" por TaranP — https://freesound.org/people/TaranP/sounds/362205/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Violín triste",
+   "file": "Concurso - Violin triste.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/sad violin.mp3",
+   "credit": "Violín triste: \"sad violin.mp3\" por TheFlyFishingFilmmaker — https://freesound.org/people/TheFlyFishingFilmmaker/sounds/641694/ — CC BY 4.0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Fin del juego",
+   "file": "Concurso - Fin del juego.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/game-over.ogg",
+   "credit": "Fin del juego: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Cuenta regresiva",
+   "file": "Concurso - Cuenta regresiva.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/countdown.ogg",
+   "credit": "Cuenta regresiva: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Reloj tic-tac",
+   "file": "Concurso - Reloj tic-tac.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/clock tick tock waiting.mp3",
+   "loop": true,
+   "credit": "Reloj tic-tac: \"clock tick tock waiting.mp3\" por blukotek — https://freesound.org/people/blukotek/sounds/412750/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Caja registradora",
+   "file": "Concurso - Caja registradora.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/money cash register purchase.mp3",
+   "credit": "Caja registradora: \"money cash register purchase.mp3\" por Zott820 — https://freesound.org/people/Zott820/sounds/209578/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Caja registradora 2",
+   "file": "Concurso - Caja registradora 2.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/cash-register.ogg",
+   "credit": "Caja registradora 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Pregunta",
+   "file": "Concurso - Pregunta.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_interfacesounds/Audio/question_002.ogg",
+   "credit": "Pregunta: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Concurso",
+   "name": "Confirmación",
+   "file": "Concurso - Confirmacion.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_interfacesounds/Audio/confirmation_002.ogg",
+   "credit": "Confirmación: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Redoble de tambor",
+   "file": "Redobles y remates - Redoble de tambor.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/drumroll.ogg",
+   "credit": "Redoble de tambor: \"buzz roll.wav\" por bigjoedrummer — https://freesound.org/people/bigjoedrummer/sounds/77305/ — CC0"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Redoble (suspenso)",
+   "file": "Redobles y remates - Redoble suspenso.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drum roll.mp3",
+   "credit": "Redoble (suspenso): \"drum roll.mp3\" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Redoble en bucle",
+   "file": "Redobles y remates - Redoble en bucle.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drum roll loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Redoble en bucle: \"drum roll loop.wav\" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Final de redoble",
+   "file": "Redobles y remates - Final de redoble.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drum roll end.wav",
+   "credit": "Final de redoble: \"drum roll end.wav\" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Redoble con platillo",
+   "file": "Redobles y remates - Redoble con platillo.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/drumroll.ogg",
+   "credit": "Redoble con platillo: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Timbales (anuncio)",
+   "file": "Redobles y remates - Timbales anuncio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/announcement timpani roll.mp3",
+   "credit": "Timbales (anuncio): \"announcement timpani roll.mp3\" por hallkev — https://freesound.org/people/hallkev/sounds/428611/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Ba-dum-tss (chiste)",
+   "file": "Redobles y remates - Ba-dum-tss chiste.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/rimshot.ogg",
+   "credit": "Ba-dum-tss (chiste): \"Rimshot (sweet)\" por Sajmund — https://freesound.org/people/Sajmund/sounds/132418/ — CC0"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Ba-dum-tss 2",
+   "file": "Redobles y remates - Ba-dum-tss 2.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/rimshot.ogg",
+   "credit": "Ba-dum-tss 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Ba-da-dum",
+   "file": "Redobles y remates - Ba-da-dum.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/joke drum ba-da-dum.mp3",
+   "credit": "Ba-da-dum: \"joke drum ba-da-dum.mp3\" por Simon_Lacelle — https://freesound.org/people/Simon_Lacelle/sounds/37215/ — CC BY 4.0"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Dun dun duuun (drama)",
+   "file": "Redobles y remates - Dun dun duuun drama.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/dramatic dun dun dunnn.mp3",
+   "credit": "Dun dun duuun (drama): \"dramatic dun dun dunnn.mp3\" por copyc4t — https://freesound.org/people/copyc4t/sounds/146434/ — CC BY 4.0"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Golpe orquestal 1",
+   "file": "Redobles y remates - Golpe orquestal 1.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drama inception braam orchestral hit 1.mp3",
+   "credit": "Golpe orquestal 1: \"drama inception braam orchestral hit 1.mp3\" por unfa — https://freesound.org/people/unfa/sounds/647712/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Golpe orquestal 2",
+   "file": "Redobles y remates - Golpe orquestal 2.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drama inception braam orchestral hit 2.mp3",
+   "credit": "Golpe orquestal 2: \"drama inception braam orchestral hit 2.mp3\" por jocmusic — https://freesound.org/people/jocmusic/sounds/482686/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Golpe orquestal 3",
+   "file": "Redobles y remates - Golpe orquestal 3.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/drama inception braam orchestral hit 3.mp3",
+   "credit": "Golpe orquestal 3: \"drama inception braam orchestral hit 3.mp3\" por vykroft — https://freesound.org/people/vykroft/sounds/428576/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Redobles y remates",
+   "name": "Explosión / Boom",
+   "file": "Redobles y remates - Explosion  Boom.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/boom.ogg",
+   "credit": "Explosión / Boom: \"Boom Explosion\" por BennettFilmTeacher — https://freesound.org/people/BennettFilmTeacher/sounds/523783/ — CC0"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Gong de anuncio",
+   "file": "Ceremonia - Gong de anuncio.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/announcement gong.mp3",
+   "credit": "Gong de anuncio: \"announcement gong.mp3\" por juskiddink — https://freesound.org/people/juskiddink/sounds/86773/ — CC BY 4.0"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Campana grande",
+   "file": "Ceremonia - Campana grande.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_impactsounds/Audio/impactBell_heavy_000.ogg",
+   "credit": "Campana grande: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Campana grande 2",
+   "file": "Ceremonia - Campana grande 2.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_impactsounds/Audio/impactBell_heavy_002.ogg",
+   "credit": "Campana grande 2: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Timbre de puerta",
+   "file": "Ceremonia - Timbre de puerta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/doorbell.mp3",
+   "credit": "Timbre de puerta: \"doorbell.mp3\" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/69385/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Diana (corneta)",
+   "file": "Ceremonia - Diana corneta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/army reveille bugle military attack.mp3",
+   "credit": "Diana (corneta): \"army reveille bugle military attack.mp3\" por w2sjw.com — https://commons.wikimedia.org/wiki/File:Reveille_on_bugle.ogg — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Corneta de carga",
+   "file": "Ceremonia - Corneta de carga.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/army reveille bugle military attack cavalry charge.mp3",
+   "credit": "Corneta de carga: \"army reveille bugle military attack cavalry charge.mp3\" por craigsmith — https://freesound.org/people/craigsmith/sounds/438633/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Aleluya (coro)",
+   "file": "Ceremonia - Aleluya coro.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/hallelujah.mp3",
+   "credit": "Aleluya (coro): \"hallelujah.mp3\" por magixmusic — https://freesound.org/people/magixmusic/sounds/187470/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Silencio, por favor (shh)",
+   "file": "Ceremonia - Silencio por favor shh.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/quiet shush shh.mp3",
+   "credit": "Silencio, por favor (shh): \"quiet shush shh.mp3\" por JanJanTO — https://freesound.org/people/JanJanTO/sounds/321588/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Tocar la puerta",
+   "file": "Ceremonia - Tocar la puerta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/knock door.mp3",
+   "credit": "Tocar la puerta: \"knock door.mp3\" por cloe.king — https://freesound.org/people/cloe.king/sounds/452793/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ceremonia",
+   "name": "Golpes fuertes en puerta",
+   "file": "Ceremonia - Golpes fuertes en puerta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/knock heavy.mp3",
+   "credit": "Golpes fuertes en puerta: \"knock heavy.mp3\" por DarkDelight — https://freesound.org/people/DarkDelight/sounds/646520/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Whoosh (transición)",
+   "file": "Transiciones radio - Whoosh transicion.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/whoosh.ogg",
+   "credit": "Whoosh (transición): paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Whoosh de fuego",
+   "file": "Transiciones radio - Whoosh de fuego.ogg",
+   "src": "dirtyroch_rochasaurus-rex/public/sounds/fire.mp3",
+   "credit": "Whoosh de fuego: \"fire-whoosh.wav\" por hnhnh — https://freesound.org/people/hnhnh/sounds/244926/ — CC0"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Scratch de disco",
+   "file": "Transiciones radio - Scratch de disco.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/record-scratch.ogg",
+   "credit": "Scratch de disco: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Scratch de disco 2",
+   "file": "Transiciones radio - Scratch de disco 2.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/record scratch.mp3",
+   "credit": "Scratch de disco 2: \"record scratch.mp3\" por kwahmah_02 — https://freesound.org/people/kwahmah_02/sounds/269476/ — CC BY 3.0"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Scratch hip hop 1",
+   "file": "Transiciones radio - Scratch hip hop 1.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/hip hop record scratch 1.wav",
+   "credit": "Scratch hip hop 1: \"hip hop record scratch 1.wav\" por G_M_D_THREE — https://freesound.org/people/G_M_D_THREE/sounds/377775/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Scratch hip hop 2",
+   "file": "Transiciones radio - Scratch hip hop 2.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/hip hop record scratch 2.wav",
+   "credit": "Scratch hip hop 2: \"hip hop record scratch 2.wav\" por G_M_D_THREE — https://freesound.org/people/G_M_D_THREE/sounds/498107/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Micrófono abierto (radio)",
+   "file": "Transiciones radio - Microfono abierto radio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/radio mic on MDC1200 Echo.mp3",
+   "credit": "Micrófono abierto (radio): \"radio mic on MDC1200 Echo.mp3\" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Micrófono cerrado (radio)",
+   "file": "Transiciones radio - Microfono cerrado radio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/radio mic off MDC1200.mp3",
+   "credit": "Micrófono cerrado (radio): \"radio mic off MDC1200.mp3\" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Estática de radio",
+   "file": "Transiciones radio - Estatica de radio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/radio static loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Estática de radio: \"radio static loop.wav\" por JovianSounds — https://freesound.org/people/JovianSounds/sounds/524204/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Radio policial",
+   "file": "Transiciones radio - Radio policial.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/radio police chatter.mp3",
+   "credit": "Radio policial: \"radio police chatter.mp3\" por -Andreas — https://freesound.org/people/-Andreas/sounds/648463/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Pitido de censura",
+   "file": "Transiciones radio - Pitido de censura.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/censor bleep loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Pitido de censura: \"censor bleep loop.wav\" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Máquina de escribir",
+   "file": "Transiciones radio - Maquina de escribir.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/typewriter carriage return.mp3",
+   "credit": "Máquina de escribir: \"typewriter carriage return.mp3\" por ramsamba — https://freesound.org/people/ramsamba/sounds/318686/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Latigazo",
+   "file": "Transiciones radio - Latigazo.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/whip crack.mp3",
+   "credit": "Latigazo: \"whip crack.mp3\" por SciFiSounds — https://freesound.org/people/SciFiSounds/sounds/529925/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Acceso concedido",
+   "file": "Transiciones radio - Acceso concedido.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/access granted.mp3",
+   "credit": "Acceso concedido: \"access granted.mp3\" por Sonoticai — https://freesound.org/people/Sonoticai/sounds/524628/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Transiciones radio",
+   "name": "Acceso denegado",
+   "file": "Transiciones radio - Acceso denegado.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/access denied.mp3",
+   "credit": "Acceso denegado: \"access denied.mp3\" por Sonoticai — https://freesound.org/people/Sonoticai/sounds/524628/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Boing",
+   "file": "Comedia - Boing.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/boing cartoon.mp3",
+   "credit": "Boing: \"boing cartoon.mp3\" por suzenako — https://freesound.org/people/suzenako/sounds/537060/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Caída (flauta)",
+   "file": "Comedia - Caida flauta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/flute slide cartoon falling.mp3",
+   "credit": "Caída (flauta): \"flute slide cartoon falling.mp3\" por Wagna — https://freesound.org/people/Wagna/sounds/326133/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Pato (cuac)",
+   "file": "Comedia - Pato cuac.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/quack duck.mp3",
+   "credit": "Pato (cuac): \"quack duck.mp3\" por Sess8it — https://freesound.org/people/Sess8it/sounds/532287/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Risa malvada",
+   "file": "Comedia - Risa malvada.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/evil laughter.mp3",
+   "credit": "Risa malvada: \"evil laughter.mp3\" por Seth_Makes_Sounds — https://freesound.org/people/Seth_Makes_Sounds/sounds/632167/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Tos",
+   "file": "Comedia - Tos.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/cough.mp3",
+   "credit": "Tos: \"cough.mp3\" por OwlStorm — https://freesound.org/people/OwlStorm/sounds/151217/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Ronquido",
+   "file": "Comedia - Ronquido.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/snore loop.mp3",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Ronquido: \"snore loop.mp3\" por sirplus — https://freesound.org/people/sirplus/sounds/20545/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Bebé llorando",
+   "file": "Comedia - Bebe llorando.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/crying baby.mp3",
+   "credit": "Bebé llorando: \"crying baby.mp3\" por the_yura — https://freesound.org/people/the_yura/sounds/211528/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "¡Wow!",
+   "file": "Comedia - Wow.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/wow.mp3",
+   "credit": "¡Wow!: \"wow.mp3\" por Alivvie — https://freesound.org/people/Alivvie/sounds/323438/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Oh yeah",
+   "file": "Comedia - Oh yeah.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/yeah ohh yeah.mp3",
+   "credit": "Oh yeah: \"yeah ohh yeah.mp3\" por Gimp_Revival — https://freesound.org/people/Gimp_Revival/sounds/588593/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "¿Qué? (sorpresa)",
+   "file": "Comedia - Que sorpresa.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/what surprised.mp3",
+   "credit": "¿Qué? (sorpresa): \"what surprised.mp3\" por Reitanna — https://freesound.org/people/Reitanna/sounds/215381/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "¿Qué?",
+   "file": "Comedia - Que.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/what short.mp3",
+   "credit": "¿Qué?: \"what short.mp3\" por unfa — https://freesound.org/people/unfa/sounds/580321/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Nope",
+   "file": "Comedia - Nope.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/nope.mp3",
+   "credit": "Nope: \"nope.mp3\" por itinerantmonk108 — https://freesound.org/people/itinerantmonk108/sounds/553439/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Ehhh (confundido)",
+   "file": "Comedia - Ehhh confundido.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/confused ehhh.mp3",
+   "credit": "Ehhh (confundido): \"confused ehhh.mp3\" por a13389 — https://freesound.org/people/a13389/sounds/528782/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Whoops",
+   "file": "Comedia - Whoops.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/whoops.mp3",
+   "credit": "Whoops: \"whoops.mp3\" por WIM — https://freesound.org/people/WIM/sounds/9020/ — CC BY 4.0"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Bruh",
+   "file": "Comedia - Bruh.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/bruh.mp3",
+   "credit": "Bruh: \"bruh.mp3\" por Dude_Law — https://freesound.org/people/Dude_Law/sounds/547829/?page=4#comment — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Mmm, rico",
+   "file": "Comedia - Mmm rico.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/nice mmm.mp3",
+   "credit": "Mmm, rico: \"nice mmm.mp3\" por doggo_mcdoggo — https://freesound.org/people/doggo_mcdoggo/sounds/368592/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Gato enojado",
+   "file": "Comedia - Gato enojado.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/angry cat.mp3",
+   "credit": "Gato enojado: \"angry cat.mp3\" por InspectorJ — https://freesound.org/people/InspectorJ/sounds/415209/ — CC BY 4.0"
+  },
+  {
+   "bank": "Comedia",
+   "name": "Perro gruñendo",
+   "file": "Comedia - Perro grunendo.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/angry dog growl.mp3",
+   "credit": "Perro gruñendo: \"angry dog growl.mp3\" por locontrario23 — https://freesound.org/people/locontrario23/sounds/395921/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Bocina de aire",
+   "file": "Bocinas y alertas - Bocina de aire.ogg",
+   "src": "TheOrcDev_videorc/apps/desktop/resources/sounds/starter/airhorn.ogg",
+   "credit": "Bocina de aire: \"Airhorn\" por jacksonacademyashmore — https://freesound.org/people/jacksonacademyashmore/sounds/414208/ — CC0"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Bocina de aire 2",
+   "file": "Bocinas y alertas - Bocina de aire 2.ogg",
+   "src": "emaspa_openxlr/packaging/starter-sounds/clips/air-horn.ogg",
+   "credit": "Bocina de aire 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Bocina de estadio",
+   "file": "Bocinas y alertas - Bocina de estadio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/hype air horn.mp3",
+   "credit": "Bocina de estadio: \"hype air horn.mp3\" por pfranzen — https://freesound.org/people/pfranzen/sounds/528807/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Bocina de tren",
+   "file": "Bocinas y alertas - Bocina de tren.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/horn air horn train.mp3",
+   "credit": "Bocina de tren: \"horn air horn train.mp3\" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/68999/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Silbato de tren",
+   "file": "Bocinas y alertas - Silbato de tren.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/train whistle.mp3",
+   "credit": "Silbato de tren: \"train whistle.mp3\" por Beans1026 — https://freesound.org/people/Beans1026/sounds/633869/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Pito de carro",
+   "file": "Bocinas y alertas - Pito de carro.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/horn car.mp3",
+   "credit": "Pito de carro: \"horn car.mp3\" por mcpable — https://freesound.org/people/mcpable/sounds/131930/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Timbre de bicicleta",
+   "file": "Bocinas y alertas - Timbre de bicicleta.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/horn bicycle.mp3",
+   "credit": "Timbre de bicicleta: \"horn bicycle.mp3\" por ristooooo1 — https://freesound.org/people/ristooooo1/sounds/539143/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Sirena de policía",
+   "file": "Bocinas y alertas - Sirena de policia.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/siren police short.mp3",
+   "credit": "Sirena de policía: \"siren police short.mp3\" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/70938/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Sirena de alarma",
+   "file": "Bocinas y alertas - Sirena de alarma.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/danger siren loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Sirena de alarma: \"danger siren loop.wav\" por Kinoton — https://freesound.org/people/Kinoton/sounds/420661/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Alerta de peligro",
+   "file": "Bocinas y alertas - Alerta de peligro.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/danger.mp3",
+   "credit": "Alerta de peligro: \"danger.mp3\" por Archeos — https://freesound.org/people/Archeos/sounds/338848/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Bocinas y alertas",
+   "name": "Teléfono antiguo",
+   "file": "Bocinas y alertas - Telefono antiguo.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/telephone rotary ring loop.mp3",
+   "loop": true,
+   "mode": "toggle",
+   "credit": "Teléfono antiguo: \"telephone rotary ring loop.mp3\" por transitking — https://freesound.org/people/transitking/sounds/15826/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Música electrónica",
+   "file": "Fondos bucle - Musica electronica.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/bg music electronic loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 2,
+   "credit": "Música electrónica: \"bg music electronic loop.wav\" por vykroft — https://freesound.org/people/vykroft/sounds/417757/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Música house",
+   "file": "Fondos bucle - Musica house.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/bg music house dance groovy loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 2,
+   "credit": "Música house: \"bg music house dance groovy loop.wav\" por DaveJf — https://freesound.org/people/DaveJf/sounds/640493/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Ritmo funky de batería",
+   "file": "Fondos bucle - Ritmo funky de bateria.ogg",
+   "src": "jonjonsson_SoundMonster/Attribution license/drum loop funky groovy 84 bpm.wav",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1,
+   "fadeOut": 2,
+   "credit": "Ritmo funky de batería: \"drum loop funky groovy 84 bpm.wav\" por ajubamusic — https://freesound.org/people/ajubamusic/sounds/320803/ — CC BY 3.0"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Suspenso / misterio",
+   "file": "Fondos bucle - Suspenso  misterio.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/bg music scary dramatic atmospheric ambient loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 2,
+   "fadeOut": 3,
+   "credit": "Suspenso / misterio: \"bg music scary dramatic atmospheric ambient loop.wav\" por szegvari — https://freesound.org/people/szegvari/sounds/594223/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Ambiente tenebroso",
+   "file": "Fondos bucle - Ambiente tenebroso.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/bg ambient scary sinister dramatic atmospheric loop.wav",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 2,
+   "fadeOut": 3,
+   "credit": "Ambiente tenebroso: \"bg ambient scary sinister dramatic atmospheric loop.wav\" por Duckers_Duckerson — https://freesound.org/people/Duckers_Duckerson/sounds/366787/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Fondos (bucle)",
+   "name": "Olas del mar",
+   "file": "Fondos bucle - Olas del mar.ogg",
+   "src": "jonjonsson_SoundMonster/Public domain/ocean water waves loop.mp3",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 2,
+   "fadeOut": 3,
+   "credit": "Olas del mar: \"ocean water waves loop.mp3\" por Legnalegna55 — https://freesound.org/people/Legnalegna55/sounds/577424/ — CC0 / dominio público"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 1",
+   "file": "Rafagas musicales - Saxo 1.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX00.ogg",
+   "credit": "Saxo 1: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 2",
+   "file": "Rafagas musicales - Saxo 2.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX02.ogg",
+   "credit": "Saxo 2: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 3",
+   "file": "Rafagas musicales - Saxo 3.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX04.ogg",
+   "credit": "Saxo 3: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 4",
+   "file": "Rafagas musicales - Saxo 4.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX06.ogg",
+   "credit": "Saxo 4: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 5",
+   "file": "Rafagas musicales - Saxo 5.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX08.ogg",
+   "credit": "Saxo 5: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 6",
+   "file": "Rafagas musicales - Saxo 6.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX10.ogg",
+   "credit": "Saxo 6: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 7",
+   "file": "Rafagas musicales - Saxo 7.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX12.ogg",
+   "credit": "Saxo 7: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 8",
+   "file": "Rafagas musicales - Saxo 8.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX14.ogg",
+   "credit": "Saxo 8: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Saxo 9",
+   "file": "Rafagas musicales - Saxo 9.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Sax jingles/jingles_SAX16.ogg",
+   "credit": "Saxo 9: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 1",
+   "file": "Rafagas musicales - Pizzicato 1.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI00.ogg",
+   "credit": "Pizzicato 1: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 2",
+   "file": "Rafagas musicales - Pizzicato 2.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI02.ogg",
+   "credit": "Pizzicato 2: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 3",
+   "file": "Rafagas musicales - Pizzicato 3.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI04.ogg",
+   "credit": "Pizzicato 3: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 4",
+   "file": "Rafagas musicales - Pizzicato 4.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI06.ogg",
+   "credit": "Pizzicato 4: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 5",
+   "file": "Rafagas musicales - Pizzicato 5.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI08.ogg",
+   "credit": "Pizzicato 5: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 6",
+   "file": "Rafagas musicales - Pizzicato 6.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI10.ogg",
+   "credit": "Pizzicato 6: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 7",
+   "file": "Rafagas musicales - Pizzicato 7.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI12.ogg",
+   "credit": "Pizzicato 7: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 8",
+   "file": "Rafagas musicales - Pizzicato 8.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI14.ogg",
+   "credit": "Pizzicato 8: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Pizzicato 9",
+   "file": "Rafagas musicales - Pizzicato 9.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI16.ogg",
+   "credit": "Pizzicato 9: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 1",
+   "file": "Rafagas musicales - Steel drum 1.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL00.ogg",
+   "credit": "Steel drum 1: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 2",
+   "file": "Rafagas musicales - Steel drum 2.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL02.ogg",
+   "credit": "Steel drum 2: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 3",
+   "file": "Rafagas musicales - Steel drum 3.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL04.ogg",
+   "credit": "Steel drum 3: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 4",
+   "file": "Rafagas musicales - Steel drum 4.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL06.ogg",
+   "credit": "Steel drum 4: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 5",
+   "file": "Rafagas musicales - Steel drum 5.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL08.ogg",
+   "credit": "Steel drum 5: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 6",
+   "file": "Rafagas musicales - Steel drum 6.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL10.ogg",
+   "credit": "Steel drum 6: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 7",
+   "file": "Rafagas musicales - Steel drum 7.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL12.ogg",
+   "credit": "Steel drum 7: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 8",
+   "file": "Rafagas musicales - Steel drum 8.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL14.ogg",
+   "credit": "Steel drum 8: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Steel drum 9",
+   "file": "Rafagas musicales - Steel drum 9.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL16.ogg",
+   "credit": "Steel drum 9: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 1",
+   "file": "Rafagas musicales - Golpe musical 1.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT00.ogg",
+   "credit": "Golpe musical 1: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 2",
+   "file": "Rafagas musicales - Golpe musical 2.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT02.ogg",
+   "credit": "Golpe musical 2: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 3",
+   "file": "Rafagas musicales - Golpe musical 3.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT04.ogg",
+   "credit": "Golpe musical 3: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 4",
+   "file": "Rafagas musicales - Golpe musical 4.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT06.ogg",
+   "credit": "Golpe musical 4: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 5",
+   "file": "Rafagas musicales - Golpe musical 5.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT08.ogg",
+   "credit": "Golpe musical 5: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 6",
+   "file": "Rafagas musicales - Golpe musical 6.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT10.ogg",
+   "credit": "Golpe musical 6: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 7",
+   "file": "Rafagas musicales - Golpe musical 7.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT12.ogg",
+   "credit": "Golpe musical 7: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 8",
+   "file": "Rafagas musicales - Golpe musical 8.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT14.ogg",
+   "credit": "Golpe musical 8: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Ráfagas musicales",
+   "name": "Golpe musical 9",
+   "file": "Rafagas musicales - Golpe musical 9.ogg",
+   "src": "CC0-Public-Domain-Sounds/kenney_musicjingles/Audio/Hit jingles/jingles_HIT16.ogg",
+   "credit": "Golpe musical 9: Kenney (kenney.nl) — CC0"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Toccata de fanfarria (Monteverdi)",
+   "file": "Musica Entradas - Toccata de fanfarria Monteverdi.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Monteverdi's Toccata from L'Orfeo\" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/20/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Marcha presidencial",
+   "file": "Musica Entradas - Marcha presidencial.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"The Presidents March\" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/03_1030/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Concierto de cornetas",
+   "file": "Musica Entradas - Concierto de cornetas.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Bugle Feature: Altenburgs Concerto from the Handel Show\" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/14/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Música acuática (Händel)",
+   "file": "Musica Entradas - Musica acuatica Handel.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Water Music from the Handel Show\" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/13_1793/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Marcha de Bach",
+   "file": "Musica Entradas - Marcha de Bach.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Bach's March Fur Die Arche\" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/19/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Las bodas de Fígaro (Mozart)",
+   "file": "Musica Entradas - Las bodas de Figaro Mozart.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Marriage of Figaro\" — W. A. Mozart (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Himno a la alegría (moderno)",
+   "file": "Musica Entradas - Himno a la alegria moderno.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"L. V. Beethoven Symphony No. 9 Ode to Joy - electronic cover\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/back-to-the-roots/l-v-beethoven-symphony-no-9-ode-to-joy-electronic-cover/"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Entrada épica cinematográfica",
+   "file": "Musica Entradas - Entrada epica cinematografica.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 06\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Entrada orquestal heroica",
+   "file": "Musica Entradas - Entrada orquestal heroica.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Patreon Challenge 04\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Entrada épica folk",
+   "file": "Musica Entradas - Entrada epica folk.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 08\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Entrada con rock y energía",
+   "file": "Musica Entradas - Entrada con rock y energia.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Three Red Hearts Go (No Vocal)\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Entradas",
+   "name": "Entrada rock",
+   "file": "Musica Entradas - Entrada rock.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 03\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Suspenso cinematográfico",
+   "file": "Musica Suspenso - Suspenso cinematografico.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-03-06_01\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Tensión orquestal",
+   "file": "Musica Suspenso - Tension orquestal.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Patreon Challenge 11\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Tensión intensa",
+   "file": "Musica Suspenso - Tension intensa.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"VGMA Challenge 22\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Suspenso ambiental",
+   "file": "Musica Suspenso - Suspenso ambiental.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"VGMA Challenge 16\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Sombra al acecho",
+   "file": "Musica Suspenso - Sombra al acecho.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Dani Maccari Asset Pack - Shadow Lurking\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Inquietud",
+   "file": "Musica Suspenso - Inquietud.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Homesteading MOVING IN\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Misterio con piano",
+   "file": "Musica Suspenso - Misterio con piano.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-03-30_02\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Misterio ambiental",
+   "file": "Musica Suspenso - Misterio ambiental.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 05\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Tierra desolada",
+   "file": "Musica Suspenso - Tierra desolada.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Ruined Lands WASTELAND\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "La calma antes de la tormenta",
+   "file": "Musica Suspenso - La calma antes de la tormenta.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Calm Before the Storm\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/calm-before-the-storm/"
+  },
+  {
+   "bank": "Música: Suspenso",
+   "name": "Noche en el castillo",
+   "file": "Musica Suspenso - Noche en el castillo.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Night at the old castle\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/burnout/night-at-the-old-castle/"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Nocturno Op. 9 n.º 2 (Chopin)",
+   "file": "Musica Romantica - Nocturno Op. 9 n.o 2 Chopin.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Nocturne Op. 9 no. 2 in E flat major\" — Frederic Chopin (Musopen) — CC0 1.0 — https://archive.org/details/musopen-chopin"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Romanza (Dvořák)",
+   "file": "Musica Romantica - Romanza Dvorak.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"String Quartet No. 10 In E Flat, Op. 51 - III. Romanza\" — Antonin Dvorak (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Amor (piano suave)",
+   "file": "Musica Romantica - Amor piano suave.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Love\" — HoliznaCC0 — CC0 1.0 — https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-1/love-1/"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Boda",
+   "file": "Musica Romantica - Boda.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Wedding\" — TRG Banks — CC0 1.0 — https://freemusicarchive.org/music/TRG_Banks/the-life-and-times-of-joshua-harris/wedding/"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Olas de nostalgia",
+   "file": "Musica Romantica - Olas de nostalgia.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Waves of Longing\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/no-words/waves-of-longing/"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Cuerdas del corazón",
+   "file": "Musica Romantica - Cuerdas del corazon.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Heartstrings\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Piano romántico lounge",
+   "file": "Musica Romantica - Piano romantico lounge.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Interior Birdecorator Explore\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Jazz romántico",
+   "file": "Musica Romantica - Jazz romantico.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Patreon Challenge 07\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Velada acústica",
+   "file": "Musica Romantica - Velada acustica.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-04-10\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Romántica",
+   "name": "Al final del arcoíris",
+   "file": "Musica Romantica - Al final del arcoiris.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"End of the Rainbow\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Celebración bailable",
+   "file": "Musica Feliz - Celebracion bailable.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2025-11-12\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Fiesta dance",
+   "file": "Musica Feliz - Fiesta dance.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 06\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Alegría electrónica",
+   "file": "Musica Feliz - Alegria electronica.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-10-30\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Funk feliz",
+   "file": "Musica Feliz - Funk feliz.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-11-29\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Synthwave funky",
+   "file": "Musica Feliz - Synthwave funky.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-05-22\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Folk alegre",
+   "file": "Musica Feliz - Folk alegre.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 01\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Lounge alegre",
+   "file": "Musica Feliz - Lounge alegre.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Interior Birdecorator Decorate\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Fiesta de verano",
+   "file": "Musica Feliz - Fiesta de verano.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Have A Great Summer POOL PARTY\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Rock inspirador",
+   "file": "Musica Feliz - Rock inspirador.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 08\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Inspiración orquestal",
+   "file": "Musica Feliz - Inspiracion orquestal.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 06\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Energía total (dance)",
+   "file": "Musica Feliz - Energia total dance.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2025-11-13\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Feliz",
+   "name": "Electrónica a tope",
+   "file": "Musica Feliz - Electronica a tope.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 08\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Piano cinematográfico",
+   "file": "Musica Emotiva - Piano cinematografico.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"LD 05\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Recuerdos (piano)",
+   "file": "Musica Emotiva - Recuerdos piano.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"VGMA Challenge 19\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Despedida",
+   "file": "Musica Emotiva - Despedida.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Patreon Challenge 09\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Reflexión",
+   "file": "Musica Emotiva - Reflexion.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-10-16\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Amanecer (Grieg)",
+   "file": "Musica Emotiva - Amanecer Grieg.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Peer Gynt Suite No. 1, Op. 46 - I. Morning\" — Edvard Grieg (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Recuerdos frágiles",
+   "file": "Musica Emotiva - Recuerdos fragiles.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Fragile Memories\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/fragile-memories-1/"
+  },
+  {
+   "bank": "Música: Emotiva",
+   "name": "Esperanza acústica",
+   "file": "Musica Emotiva - Esperanza acustica.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-02-28_02\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Divertida",
+   "name": "Marcha traviesa",
+   "file": "Musica Divertida - Marcha traviesa.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Quirky Little March\" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/quirky-little-march/"
+  },
+  {
+   "bank": "Música: Divertida",
+   "name": "Aventura 8 bits",
+   "file": "Musica Divertida - Aventura 8 bits.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Three Red Hearts Princess Quest (No Boing)\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Divertida",
+   "name": "Dulce chiptune",
+   "file": "Musica Divertida - Dulce chiptune.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Three Red Hearts Candy\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Divertida",
+   "name": "Juego retro",
+   "file": "Musica Divertida - Juego retro.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Three Red Hearts Box Jump\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Divertida",
+   "name": "Synth juguetón",
+   "file": "Musica Divertida - Synth jugueton.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-02-28_01\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Espera tranquila",
+   "file": "Musica Ambiente - Espera tranquila.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-09-25\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Lofi lounge",
+   "file": "Musica Ambiente - Lofi lounge.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2024-12-04\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Jazz funk de fondo",
+   "file": "Musica Ambiente - Jazz funk de fondo.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Sketchbook 2025-11-26\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Blues con washboard",
+   "file": "Musica Ambiente - Blues con washboard.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Washboard Blues\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Recuerdos lofi",
+   "file": "Musica Ambiente - Recuerdos lofi.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Dusty Memories\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Arrecife de coral",
+   "file": "Musica Ambiente - Arrecife de coral.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Seaside CORAL REEF\" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music"
+  },
+  {
+   "bank": "Música: Ambiente",
+   "name": "Mañana de primavera",
+   "file": "Musica Ambiente - Manana de primavera.ogg",
+   "loop": true,
+   "mode": "toggle",
+   "fadeIn": 1.5,
+   "fadeOut": 3,
+   "credit": "\"Spring At Last\" — HoliznaCC0 — CC0 1.0 — https://freemusicarchive.org/music/holiznacc0/spring-at-last-lofi-tape/spring-at-last/"
+  }
+ ]
+}

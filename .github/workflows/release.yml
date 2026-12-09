@@ -1,0 +1,58 @@
+name: Publicar versión
+
+# Para sacar una versión nueva solo cambia "version" en package.json (por ejemplo 2.3.1)
+# y sube el cambio (push a main). GitHub compila el .exe (Windows) y el .dmg (Mac)
+# y los publica en Releases. Las apps instaladas detectan la versión nueva solas.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crear-release:
+    runs-on: ubuntu-latest
+    outputs:
+      nueva: ${{ steps.v.outputs.nueva }}
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        name: ¿Hay una versión nueva?
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La versión v$V ya está publicada; no se compila nada."
+            echo "nueva=false" >> "$GITHUB_OUTPUT"
+          else
+            gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Mindalae UPEC $V" \
+              --notes "Windows: descarga el archivo .exe. Mac: descarga el archivo .dmg (la primera vez: clic derecho > Abrir)."
+            echo "nueva=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: crear-release
+    if: needs.crear-release.outputs.nueva == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Compilar y publicar
+        run: npx electron-builder --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'

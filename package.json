@@ -1,0 +1,50 @@
+{
+  "name": "mindalae-upec",
+  "productName": "Mindalae UPEC",
+  "version": "2.3.0",
+  "description": "Mindalae UPEC: sistema de efectos de sonido y música para eventos de la UPEC",
+  "main": "main.js",
+  "author": "Juan Pablo Guama Pérez",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/juanpa24fb/mindalae-upec.git" },
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ec.edu.upec.mindalae",
+    "productName": "Mindalae UPEC",
+    "artifactName": "Mindalae-UPEC-${version}-${os}-${arch}.${ext}",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "remote-server.js", "updater.js", "renderer/**", "remote/**", "assets/*.json", "assets/*.txt", "assets/*.png", "assets/*.ico", "package.json"],
+    "extraResources": [{ "from": "assets/sonidos", "to": "sonidos" }],
+    "publish": [{ "provider": "github", "owner": "juanpa24fb", "repo": "mindalae-upec", "releaseType": "release" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mindalae UPEC",
+      "differentialPackage": true
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }, { "target": "zip", "arch": ["universal"] }],
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "dmg": { "title": "Mindalae UPEC ${version}" }
+  }
+}

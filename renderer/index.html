@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>Mindalae UPEC</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="grain"></div></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div>
+      <h1 class="title">MINDALAE UPEC</h1>
+      <p class="sub">Sistema de efectos de sonido · Universidad Politécnica Estatal del Carchi</p>
+    </div>
+  </div>
+  <canvas id="vu" width="150" height="36" title="Nivel de salida"></canvas>
+  <div class="ctrl">
+    <label class="mv glass" title="Volumen general">
+      <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <input type="range" id="master" min="0" max="1" step="0.01"><span id="masterVal">100%</span>
+    </label>
+    <select id="output" class="glass" title="Salida de audio (parlantes, HDMI, consola)"></select>
+    <button id="btnRemote" class="chip" title="Controlar desde el celular por WiFi"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Remoto</span></button>
+    <button id="btnEdit" class="chip" title="Editar botones (Ctrl+E)"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Editar</span></button>
+    <button id="btnMenu" class="chip icon-only" title="Menú"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button id="btnStopAll" class="stopall" title="Esc = detener con desvanecido · Shift+Esc = corte inmediato"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>DETENER TODO</button>
+  </div>
+  <div id="menu" class="menu glass" hidden>
+    <button data-act="add">➕ Añadir sonidos o canciones…</button>
+    <button data-act="export">💾 Exportar proyecto (para otra computadora)…</button>
+    <button data-act="import">📂 Abrir proyecto exportado…</button>
+    <button data-act="library">📁 Abrir carpeta de mis sonidos</button>
+    <button data-act="restore">♻️ Restaurar biblioteca incluida</button>
+    <button data-act="credits">📜 Créditos y licencias</button>
+    <hr>
+    <label class="chk"><input type="checkbox" id="optLimiter"> Limitador anti-distorsión</label>
+    <label class="chk"><input type="checkbox" id="optGlobal"> Atajos globales (con la ventana minimizada)</label>
+    <label class="chk"><input type="checkbox" id="optAnim"> Animaciones y brillo</label>
+    <label class="row">Desvanecido al detener todo <input type="number" id="optFade" min="0" max="10" step="0.5"> s</label>
+    <hr>
+    <button data-act="help">❓ Atajos de teclado y ayuda</button>
+  </div>
+</header>
+
+<main>
+  <nav class="cats glass" id="cats"></nav>
+
+  <section class="stage">
+    <div class="stage-head">
+      <div>
+        <h2 id="bankTitle" class="bank-title"></h2>
+        <p id="bankSub" class="bank-sub"></p>
+      </div>
+      <div class="search glass">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="search" placeholder="Buscar en todo… (Ctrl+F)">
+        <button id="btnClearSearch" hidden>✕</button>
+      </div>
+    </div>
+    <div class="panel" id="panel">
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="drop" id="drop"><div>Suelta aquí tus audios para crear botones</div></div>
+  </section>
+
+  <aside class="side">
+    <div class="glass card now">
+      <h3><span class="dot"></span>Sonando ahora <span id="nowCount"></span></h3>
+      <div id="nowList" class="nowlist"></div>
+    </div>
+    <div class="glass card tabcard">
+      <div class="tabs2">
+        <button class="act" data-tab="cues">Lista de cues</button>
+        <button data-tab="tts">Voz</button>
+      </div>
+      <div class="tab" id="tab-cues">
+        <div class="gobar">
+          <button id="btnGo" class="go"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>GO <small>Espacio</small></button>
+          <button id="btnCuePrev" class="chip icon-only" title="Anterior"><svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8zM5 19V5"/></svg></button>
+          <button id="btnCueNext" class="chip icon-only" title="Saltar"><svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8zM19 5v14"/></svg></button>
+        </div>
+        <p class="muted small">Arrastra botones aquí para armar el orden del evento. Cada GO dispara el siguiente.</p>
+        <ol id="cueList" class="cuelist"></ol>
+      </div>
+      <div class="tab" id="tab-tts" hidden>
+        <select id="ttsVoice"></select>
+        <label class="row">Velocidad <input type="range" id="ttsRate" min="0.5" max="1.6" step="0.05"></label>
+        <label class="chk"><input type="checkbox" id="ttsDuck"> Bajar la música mientras habla</label>
+        <textarea id="ttsText" rows="3" placeholder="Escribe un anuncio para leerlo en voz alta (sin internet)"></textarea>
+        <div class="row2"><button id="ttsSpeak" class="primary">🗣 Hablar</button><button id="ttsStop" class="chip">Callar</button><button id="ttsSave" class="chip">☆ Guardar</button></div>
+        <ul id="ttsPhrases" class="phrases"></ul>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="status"><span id="status">Listo</span><span id="hint"></span></footer>
+
+<dialog id="dlgPad">
+  <form method="dialog" class="dlg">
+    <h2>Editar botón</h2>
+    <div class="cols2">
+      <label>Nombre <input id="pName" required></label>
+      <label>Archivo <div class="row2"><span id="pFile" class="file"></span><button type="button" id="pReplace" class="chip">Cambiar…</button></div></label>
+    </div>
+    <label>Color de neón <div id="pColors" class="colors"></div></label>
+    <label>Ícono <div id="pIcons" class="icons"></div></label>
+    <div class="cols">
+      <label>Tecla de atajo <input id="pKey" readonly placeholder="Clic y pulsa una tecla"></label>
+      <label>Al pulsar de nuevo
+        <select id="pMode">
+          <option value="restart">Reiniciar desde el inicio</option>
+          <option value="toggle">Detener (play / stop)</option>
+          <option value="overlap">Superponer otra copia</option>
+        </select>
+      </label>
+      <label>Volumen <span id="pVolVal"></span><input type="range" id="pVol" min="0" max="1.5" step="0.01"></label>
+    </div>
+    <fieldset class="loopbox">
+      <legend><label class="chk"><input type="checkbox" id="pLoop"> Repetir en bucle</label></legend>
+      <div class="cols">
+        <label>Repeticiones <select id="pLoopCount"><option value="0">∞ Infinitas (hasta detener)</option><option value="2">2 veces</option><option value="3">3 veces</option><option value="4">4 veces</option><option value="5">5 veces</option><option value="10">10 veces</option></select></label>
+        <label>Pausa entre repeticiones (s) <input type="number" id="pLoopGap" min="0" max="120" step="0.5"></label>
+      </div>
+    </fieldset>
+    <div class="cols">
+      <label>Fade in (s) <input type="number" id="pFadeIn" min="0" max="30" step="0.1"></label>
+      <label>Fade out (s) <input type="number" id="pFadeOut" min="0" max="30" step="0.1"></label>
+      <label>Inicio (s) <input type="number" id="pStart" min="0" step="0.1"></label>
+      <label>Fin (s, 0 = final) <input type="number" id="pEnd" min="0" step="0.1"></label>
+    </div>
+    <label>Categoría <select id="pBank"></select></label>
+    <div class="row2 actions">
+      <button type="button" id="pPreview" class="chip">▶ Probar</button>
+      <button type="button" id="pCue" class="chip">＋ Cues</button>
+      <button type="button" id="pDup" class="chip">⧉ Duplicar</button>
+      <button type="button" id="pDelete" class="danger">🗑 Eliminar</button>
+      <span class="sp"></span>
+      <button value="cancel" class="chip">Cancelar</button>
+      <button id="pSave" value="ok" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgRemote">
+  <div class="dlg">
+    <h2>📱 Control remoto por WiFi</h2>
+    <div id="rBody"></div>
+    <div class="row2 actions"><button id="rToggle" class="primary">Activar</button><span class="sp"></span><button id="rClose" class="chip">Cerrar</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgHelp">
+  <div class="dlg help">
+    <h2>Ayuda rápida</h2>
+    <table>
+      <tr><td><kbd>Tecla del botón</kbd></td><td>Reproduce (las teclas valen para la categoría abierta)</td></tr>
+      <tr><td><kbd>Espacio</kbd></td><td>GO: siguiente cue de la lista</td></tr>
+      <tr><td><kbd>Esc</kbd> / <kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>Detener todo con desvanecido / corte inmediato</td></tr>
+      <tr><td>Ícono <b>∞</b> en cada botón</td><td>Activa o quita el bucle al instante (también mientras suena)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Modo edición (clic = editar, arrastrar = reordenar)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Buscar en todas las categorías (Enter reproduce el primero)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd></td><td>Categoría anterior / siguiente</td></tr>
+      <tr><td>Clic derecho</td><td>Editar un botón</td></tr>
+    </table>
+    <p>Todo funciona sin internet. Para llevar tu configuración a otra laptop usa <b>Exportar proyecto</b> y luego <b>Abrir proyecto exportado</b>.</p>
+    <p>Control remoto: celular y computadora en el mismo WiFi (o hotspot). Si Windows pregunta por el firewall, elige <b>Permitir</b>.</p>
+    <div class="row2 actions"><span class="sp"></span><button id="hClose" class="primary">Entendido</button></div>
+  </div>
+</dialog>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

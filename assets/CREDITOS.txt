@@ -1,0 +1,255 @@
+UPEC Sonidos — Créditos y licencias de los sonidos
+====================================================
+
+Todos los sonidos son grabaciones reales con licencias libres. Fueron recortados y
+normalizados a -16 LUFS para que suenen al mismo volumen.
+
+CC0 = dominio público (no requiere atribución). CC BY = requiere mencionar al autor (abajo).
+
+SONIDOS CON LICENCIA CC BY (atribución obligatoria):
+
+- Celebración grupal 1: "celebrate group applause clapping yey 1.mp3" por sonidistapo — https://freesound.org/people/sonidistapo/sounds/395383/ — CC BY 4.0
+- Celebración grupal 2: "celebrate group applause clapping yey 2.mp3" por sonsdebarcelona — https://freesound.org/people/sonsdebarcelona/sounds/221937/ — CC BY 3.0
+- Público: ¡sí!: "yes audience.mp3" por unchaz — https://freesound.org/people/unchaz/sounds/150970/ — CC BY 4.0
+- Jingle de victoria: "game win jingle.mp3" por elijahdanie — https://freesound.org/people/elijahdanie/sounds/487436/ — CC BY 3.0
+- Violín triste: "sad violin.mp3" por TheFlyFishingFilmmaker — https://freesound.org/people/TheFlyFishingFilmmaker/sounds/641694/ — CC BY 4.0
+- Ba-da-dum: "joke drum ba-da-dum.mp3" por Simon_Lacelle — https://freesound.org/people/Simon_Lacelle/sounds/37215/ — CC BY 4.0
+- Dun dun duuun (drama): "dramatic dun dun dunnn.mp3" por copyc4t — https://freesound.org/people/copyc4t/sounds/146434/ — CC BY 4.0
+- Gong de anuncio: "announcement gong.mp3" por juskiddink — https://freesound.org/people/juskiddink/sounds/86773/ — CC BY 4.0
+- Scratch de disco 2: "record scratch.mp3" por kwahmah_02 — https://freesound.org/people/kwahmah_02/sounds/269476/ — CC BY 3.0
+- Whoops: "whoops.mp3" por WIM — https://freesound.org/people/WIM/sounds/9020/ — CC BY 4.0
+- Gato enojado: "angry cat.mp3" por InspectorJ — https://freesound.org/people/InspectorJ/sounds/415209/ — CC BY 4.0
+- Ritmo funky de batería: "drum loop funky groovy 84 bpm.wav" por ajubamusic — https://freesound.org/people/ajubamusic/sounds/320803/ — CC BY 3.0
+
+Los otros 144 sonidos son CC0 / dominio público. Detalle completo:
+
+- Aplausos de concierto: "Concert audience applause 1" por thaighaudio — https://freesound.org/people/thaighaudio/sounds/478414/ — CC0
+- Aplausos: "applause.mp3" por Sandermotions — https://freesound.org/people/Sandermotions/sounds/277021/ — CC0 / dominio público
+- Aplausos y vítores: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Ovación con gritos: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Aplauso corto: "Clapping.mp3" por Camo1018 — https://freesound.org/people/Camo1018/sounds/425663/ — CC0
+- Aplauso de golf (suave): "golf clap.mp3" por mattheos — https://freesound.org/people/mattheos/sounds/116769/ — CC0 / dominio público
+- ¡Yay! grupo: "Group_Yay_Cheer.wav" por Stevedrums — https://freesound.org/people/Stevedrums/sounds/393402/ — CC0
+- Grito ¡Uuuh!: "whoooo.mp3" por Topschool — https://freesound.org/people/Topschool/sounds/361074/ — CC0
+- Público: gracias: "thank you crowd.mp3" por AG3NT_CH33S3 — https://freesound.org/people/AG3NT_CH33S3/sounds/586165/ — CC0 / dominio público
+- Risas de público (sitcom): "laughter sitcom audience crowd.mp3" por Evil_Ear_Recordings — https://freesound.org/people/Evil_Ear_Recordings/sounds/524775/ — CC0 / dominio público
+- Risas con aplausos: "Sitcom Laughter with Applause, Small Audience" por Kinoton — https://freesound.org/people/Kinoton/sounds/371562/ — CC0
+- Risa de público: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Risa de hombre: "Man's laugh" por quavosh — https://freesound.org/people/quavosh/sounds/670839/ — CC0
+- Risa tierna: "laughter cute.mp3" por NicknameLarry — https://freesound.org/people/NicknameLarry/sounds/513983/ — CC0 / dominio público
+- Ooooh (asombro): "kids_WOAH.wav" por DesignDean — https://freesound.org/people/DesignDean/sounds/397317/ — CC0
+- Público sorprendido: "Crowd gasp.wav" por RadioCounseling — https://freesound.org/people/RadioCounseling/sounds/635110/ — CC0
+- Aww (ternura): "aww group.mp3" por vahdena — https://freesound.org/people/vahdena/sounds/518860/ — CC0 / dominio público
+- Aww (lástima): "aww pity moan audience.mp3" por phmiller42 — https://freesound.org/people/phmiller42/sounds/124996/ — CC0 / dominio público
+- Abucheo: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Abucheo corto: "Voice_Crowd_Small_Expression_Boo_Stereo" por Nox_Sound — https://freesound.org/people/Nox_Sound/sounds/752707/ — CC0
+- Grillos (silencio incómodo): "crickets bad joke.mp3" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/69439/ — CC0 / dominio público
+- Grillos 2: "cricket2.wav" por lezaarth — https://freesound.org/people/lezaarth/sounds/242046/ — CC0
+- Respuesta correcta: "Correct.mp3" por LittleRainySeasons — https://freesound.org/people/LittleRainySeasons/sounds/335908/ — CC0
+- Correcto (ding): paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Campanita: "ding bell.mp3" por 5ro4 — https://freesound.org/people/5ro4/sounds/611113/ — CC0 / dominio público
+- Respuesta incorrecta: "Wrong Answer" por -Andreas — https://freesound.org/people/-Andreas/sounds/648462/ — CC0
+- Chicharra de error: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Chicharra larga: "buzzer.mp3" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/54047/ — CC0 / dominio público
+- ¡Tadá!: "Tada Fanfare A" por plasterbrain — https://freesound.org/people/plasterbrain/sounds/397355/ — CC0
+- ¡Tadá! 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Ganador: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Jingle ganador: "winning jingle.mp3" por unadamlar — https://freesound.org/people/unadamlar/sounds/341985/ — CC0 / dominio público
+- Trombón triste: "wah wah sad trombone.wav" por kirbydx — https://freesound.org/people/kirbydx/sounds/175409/ — CC0
+- Trombón triste 2: "fail game over wah wah sad trombone.mp3" por TaranP — https://freesound.org/people/TaranP/sounds/362205/ — CC0 / dominio público
+- Fin del juego: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Cuenta regresiva: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Reloj tic-tac: "clock tick tock waiting.mp3" por blukotek — https://freesound.org/people/blukotek/sounds/412750/ — CC0 / dominio público
+- Caja registradora: "money cash register purchase.mp3" por Zott820 — https://freesound.org/people/Zott820/sounds/209578/ — CC0 / dominio público
+- Caja registradora 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Pregunta: Kenney (kenney.nl) — CC0
+- Confirmación: Kenney (kenney.nl) — CC0
+- Redoble de tambor: "buzz roll.wav" por bigjoedrummer — https://freesound.org/people/bigjoedrummer/sounds/77305/ — CC0
+- Redoble (suspenso): "drum roll.mp3" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público
+- Redoble en bucle: "drum roll loop.wav" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público
+- Final de redoble: "drum roll end.wav" por El_Has — https://freesound.org/people/El_Has/sounds/523900/ — CC0 / dominio público
+- Redoble con platillo: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Timbales (anuncio): "announcement timpani roll.mp3" por hallkev — https://freesound.org/people/hallkev/sounds/428611/ — CC0 / dominio público
+- Ba-dum-tss (chiste): "Rimshot (sweet)" por Sajmund — https://freesound.org/people/Sajmund/sounds/132418/ — CC0
+- Ba-dum-tss 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Golpe orquestal 1: "drama inception braam orchestral hit 1.mp3" por unfa — https://freesound.org/people/unfa/sounds/647712/ — CC0 / dominio público
+- Golpe orquestal 2: "drama inception braam orchestral hit 2.mp3" por jocmusic — https://freesound.org/people/jocmusic/sounds/482686/ — CC0 / dominio público
+- Golpe orquestal 3: "drama inception braam orchestral hit 3.mp3" por vykroft — https://freesound.org/people/vykroft/sounds/428576/ — CC0 / dominio público
+- Explosión / Boom: "Boom Explosion" por BennettFilmTeacher — https://freesound.org/people/BennettFilmTeacher/sounds/523783/ — CC0
+- Campana grande: Kenney (kenney.nl) — CC0
+- Campana grande 2: Kenney (kenney.nl) — CC0
+- Timbre de puerta: "doorbell.mp3" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/69385/ — CC0 / dominio público
+- Diana (corneta): "army reveille bugle military attack.mp3" por w2sjw.com — https://commons.wikimedia.org/wiki/File:Reveille_on_bugle.ogg — CC0 / dominio público
+- Corneta de carga: "army reveille bugle military attack cavalry charge.mp3" por craigsmith — https://freesound.org/people/craigsmith/sounds/438633/ — CC0 / dominio público
+- Aleluya (coro): "hallelujah.mp3" por magixmusic — https://freesound.org/people/magixmusic/sounds/187470/ — CC0 / dominio público
+- Silencio, por favor (shh): "quiet shush shh.mp3" por JanJanTO — https://freesound.org/people/JanJanTO/sounds/321588/ — CC0 / dominio público
+- Tocar la puerta: "knock door.mp3" por cloe.king — https://freesound.org/people/cloe.king/sounds/452793/ — CC0 / dominio público
+- Golpes fuertes en puerta: "knock heavy.mp3" por DarkDelight — https://freesound.org/people/DarkDelight/sounds/646520/ — CC0 / dominio público
+- Whoosh (transición): paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Whoosh de fuego: "fire-whoosh.wav" por hnhnh — https://freesound.org/people/hnhnh/sounds/244926/ — CC0
+- Scratch de disco: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Scratch hip hop 1: "hip hop record scratch 1.wav" por G_M_D_THREE — https://freesound.org/people/G_M_D_THREE/sounds/377775/ — CC0 / dominio público
+- Scratch hip hop 2: "hip hop record scratch 2.wav" por G_M_D_THREE — https://freesound.org/people/G_M_D_THREE/sounds/498107/ — CC0 / dominio público
+- Micrófono abierto (radio): "radio mic on MDC1200 Echo.mp3" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público
+- Micrófono cerrado (radio): "radio mic off MDC1200.mp3" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público
+- Estática de radio: "radio static loop.wav" por JovianSounds — https://freesound.org/people/JovianSounds/sounds/524204/ — CC0 / dominio público
+- Radio policial: "radio police chatter.mp3" por -Andreas — https://freesound.org/people/-Andreas/sounds/648463/ — CC0 / dominio público
+- Pitido de censura: "censor bleep loop.wav" por w2sjw.com — https://github.com/jonjonsson/SoundMonster — CC0 / dominio público
+- Máquina de escribir: "typewriter carriage return.mp3" por ramsamba — https://freesound.org/people/ramsamba/sounds/318686/ — CC0 / dominio público
+- Latigazo: "whip crack.mp3" por SciFiSounds — https://freesound.org/people/SciFiSounds/sounds/529925/ — CC0 / dominio público
+- Acceso concedido: "access granted.mp3" por Sonoticai — https://freesound.org/people/Sonoticai/sounds/524628/ — CC0 / dominio público
+- Acceso denegado: "access denied.mp3" por Sonoticai — https://freesound.org/people/Sonoticai/sounds/524628/ — CC0 / dominio público
+- Boing: "boing cartoon.mp3" por suzenako — https://freesound.org/people/suzenako/sounds/537060/ — CC0 / dominio público
+- Caída (flauta): "flute slide cartoon falling.mp3" por Wagna — https://freesound.org/people/Wagna/sounds/326133/ — CC0 / dominio público
+- Pato (cuac): "quack duck.mp3" por Sess8it — https://freesound.org/people/Sess8it/sounds/532287/ — CC0 / dominio público
+- Risa malvada: "evil laughter.mp3" por Seth_Makes_Sounds — https://freesound.org/people/Seth_Makes_Sounds/sounds/632167/ — CC0 / dominio público
+- Tos: "cough.mp3" por OwlStorm — https://freesound.org/people/OwlStorm/sounds/151217/ — CC0 / dominio público
+- Ronquido: "snore loop.mp3" por sirplus — https://freesound.org/people/sirplus/sounds/20545/ — CC0 / dominio público
+- Bebé llorando: "crying baby.mp3" por the_yura — https://freesound.org/people/the_yura/sounds/211528/ — CC0 / dominio público
+- ¡Wow!: "wow.mp3" por Alivvie — https://freesound.org/people/Alivvie/sounds/323438/ — CC0 / dominio público
+- Oh yeah: "yeah ohh yeah.mp3" por Gimp_Revival — https://freesound.org/people/Gimp_Revival/sounds/588593/ — CC0 / dominio público
+- ¿Qué? (sorpresa): "what surprised.mp3" por Reitanna — https://freesound.org/people/Reitanna/sounds/215381/ — CC0 / dominio público
+- ¿Qué?: "what short.mp3" por unfa — https://freesound.org/people/unfa/sounds/580321/ — CC0 / dominio público
+- Nope: "nope.mp3" por itinerantmonk108 — https://freesound.org/people/itinerantmonk108/sounds/553439/ — CC0 / dominio público
+- Ehhh (confundido): "confused ehhh.mp3" por a13389 — https://freesound.org/people/a13389/sounds/528782/ — CC0 / dominio público
+- Bruh: "bruh.mp3" por Dude_Law — https://freesound.org/people/Dude_Law/sounds/547829/?page=4#comment — CC0 / dominio público
+- Mmm, rico: "nice mmm.mp3" por doggo_mcdoggo — https://freesound.org/people/doggo_mcdoggo/sounds/368592/ — CC0 / dominio público
+- Perro gruñendo: "angry dog growl.mp3" por locontrario23 — https://freesound.org/people/locontrario23/sounds/395921/ — CC0 / dominio público
+- Bocina de aire: "Airhorn" por jacksonacademyashmore — https://freesound.org/people/jacksonacademyashmore/sounds/414208/ — CC0
+- Bocina de aire 2: paquete de inicio de openxlr (Freesound, CC0) — https://github.com/emaspa/openxlr
+- Bocina de estadio: "hype air horn.mp3" por pfranzen — https://freesound.org/people/pfranzen/sounds/528807/ — CC0 / dominio público
+- Bocina de tren: "horn air horn train.mp3" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/68999/ — CC0 / dominio público
+- Silbato de tren: "train whistle.mp3" por Beans1026 — https://freesound.org/people/Beans1026/sounds/633869/ — CC0 / dominio público
+- Pito de carro: "horn car.mp3" por mcpable — https://freesound.org/people/mcpable/sounds/131930/ — CC0 / dominio público
+- Timbre de bicicleta: "horn bicycle.mp3" por ristooooo1 — https://freesound.org/people/ristooooo1/sounds/539143/ — CC0 / dominio público
+- Sirena de policía: "siren police short.mp3" por guitarguy1985 — https://freesound.org/people/guitarguy1985/sounds/70938/ — CC0 / dominio público
+- Sirena de alarma: "danger siren loop.wav" por Kinoton — https://freesound.org/people/Kinoton/sounds/420661/ — CC0 / dominio público
+- Alerta de peligro: "danger.mp3" por Archeos — https://freesound.org/people/Archeos/sounds/338848/ — CC0 / dominio público
+- Teléfono antiguo: "telephone rotary ring loop.mp3" por transitking — https://freesound.org/people/transitking/sounds/15826/ — CC0 / dominio público
+- Música electrónica: "bg music electronic loop.wav" por vykroft — https://freesound.org/people/vykroft/sounds/417757/ — CC0 / dominio público
+- Música house: "bg music house dance groovy loop.wav" por DaveJf — https://freesound.org/people/DaveJf/sounds/640493/ — CC0 / dominio público
+- Suspenso / misterio: "bg music scary dramatic atmospheric ambient loop.wav" por szegvari — https://freesound.org/people/szegvari/sounds/594223/ — CC0 / dominio público
+- Ambiente tenebroso: "bg ambient scary sinister dramatic atmospheric loop.wav" por Duckers_Duckerson — https://freesound.org/people/Duckers_Duckerson/sounds/366787/ — CC0 / dominio público
+- Olas del mar: "ocean water waves loop.mp3" por Legnalegna55 — https://freesound.org/people/Legnalegna55/sounds/577424/ — CC0 / dominio público
+- Saxo 1: Kenney (kenney.nl) — CC0
+- Saxo 2: Kenney (kenney.nl) — CC0
+- Saxo 3: Kenney (kenney.nl) — CC0
+- Saxo 4: Kenney (kenney.nl) — CC0
+- Saxo 5: Kenney (kenney.nl) — CC0
+- Saxo 6: Kenney (kenney.nl) — CC0
+- Saxo 7: Kenney (kenney.nl) — CC0
+- Saxo 8: Kenney (kenney.nl) — CC0
+- Saxo 9: Kenney (kenney.nl) — CC0
+- Pizzicato 1: Kenney (kenney.nl) — CC0
+- Pizzicato 2: Kenney (kenney.nl) — CC0
+- Pizzicato 3: Kenney (kenney.nl) — CC0
+- Pizzicato 4: Kenney (kenney.nl) — CC0
+- Pizzicato 5: Kenney (kenney.nl) — CC0
+- Pizzicato 6: Kenney (kenney.nl) — CC0
+- Pizzicato 7: Kenney (kenney.nl) — CC0
+- Pizzicato 8: Kenney (kenney.nl) — CC0
+- Pizzicato 9: Kenney (kenney.nl) — CC0
+- Steel drum 1: Kenney (kenney.nl) — CC0
+- Steel drum 2: Kenney (kenney.nl) — CC0
+- Steel drum 3: Kenney (kenney.nl) — CC0
+- Steel drum 4: Kenney (kenney.nl) — CC0
+- Steel drum 5: Kenney (kenney.nl) — CC0
+- Steel drum 6: Kenney (kenney.nl) — CC0
+- Steel drum 7: Kenney (kenney.nl) — CC0
+- Steel drum 8: Kenney (kenney.nl) — CC0
+- Steel drum 9: Kenney (kenney.nl) — CC0
+- Golpe musical 1: Kenney (kenney.nl) — CC0
+- Golpe musical 2: Kenney (kenney.nl) — CC0
+- Golpe musical 3: Kenney (kenney.nl) — CC0
+- Golpe musical 4: Kenney (kenney.nl) — CC0
+- Golpe musical 5: Kenney (kenney.nl) — CC0
+- Golpe musical 6: Kenney (kenney.nl) — CC0
+- Golpe musical 7: Kenney (kenney.nl) — CC0
+- Golpe musical 8: Kenney (kenney.nl) — CC0
+- Golpe musical 9: Kenney (kenney.nl) — CC0
+
+
+MÚSICA DE FONDO (64 temas, todos CC0 / dominio público, sin atribución obligatoria)
+============================================================
+Normalizados a -17 LUFS. Piezas de más de 4 min recortadas con desvanecido final.
+Las grabaciones de "The United States Army Old Guard Fife and Drum Corps" son obras del Gobierno de EE. UU. (dominio público).
+Las grabaciones de Musopen están dedicadas al dominio público (CC0).
+
+Música: Entradas
+- Toccata de fanfarria (Monteverdi): "Monteverdi's Toccata from L'Orfeo" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/20/
+- Marcha presidencial: "The Presidents March" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/03_1030/
+- Concierto de cornetas: "Bugle Feature: Altenburgs Concerto from the Handel Show" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/14/
+- Música acuática (Händel): "Water Music from the Handel Show" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/13_1793/
+- Marcha de Bach: "Bach's March Fur Die Arche" — The United States Army Old Guard Fife and Drum Corps — Public Domain Mark 1.0 — https://freemusicarchive.org/music/The_United_States_Army_Old_Guard_Fife_and_Drum_Corps/Celebrating_50_Years/19/
+- Las bodas de Fígaro (Mozart): "Marriage of Figaro" — W. A. Mozart (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings
+- Himno a la alegría (moderno): "L. V. Beethoven Symphony No. 9 Ode to Joy - electronic cover" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/back-to-the-roots/l-v-beethoven-symphony-no-9-ode-to-joy-electronic-cover/
+- Entrada épica cinematográfica: "LD 06" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Entrada orquestal heroica: "Patreon Challenge 04" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Entrada épica folk: "LD 08" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Entrada con rock y energía: "Three Red Hearts Go (No Vocal)" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Entrada rock: "LD 03" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+
+Música: Suspenso
+- Suspenso cinematográfico: "Sketchbook 2024-03-06_01" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Tensión orquestal: "Patreon Challenge 11" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Tensión intensa: "VGMA Challenge 22" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Suspenso ambiental: "VGMA Challenge 16" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Sombra al acecho: "Dani Maccari Asset Pack - Shadow Lurking" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Inquietud: "Homesteading MOVING IN" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Misterio con piano: "Sketchbook 2024-03-30_02" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Misterio ambiental: "LD 05" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Tierra desolada: "Ruined Lands WASTELAND" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- La calma antes de la tormenta: "Calm Before the Storm" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/calm-before-the-storm/
+- Noche en el castillo: "Night at the old castle" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/burnout/night-at-the-old-castle/
+
+Música: Romántica
+- Nocturno Op. 9 n.º 2 (Chopin): "Nocturne Op. 9 no. 2 in E flat major" — Frederic Chopin (Musopen) — CC0 1.0 — https://archive.org/details/musopen-chopin
+- Romanza (Dvořák): "String Quartet No. 10 In E Flat, Op. 51 - III. Romanza" — Antonin Dvorak (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings
+- Amor (piano suave): "Love" — HoliznaCC0 — CC0 1.0 — https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-1/love-1/
+- Boda: "Wedding" — TRG Banks — CC0 1.0 — https://freemusicarchive.org/music/TRG_Banks/the-life-and-times-of-joshua-harris/wedding/
+- Olas de nostalgia: "Waves of Longing" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/no-words/waves-of-longing/
+- Cuerdas del corazón: "Heartstrings" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Piano romántico lounge: "Interior Birdecorator Explore" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Jazz romántico: "Patreon Challenge 07" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Velada acústica: "Sketchbook 2024-04-10" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Al final del arcoíris: "End of the Rainbow" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+
+Música: Feliz
+- Celebración bailable: "Sketchbook 2025-11-12" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Fiesta dance: "LD 06" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Alegría electrónica: "Sketchbook 2024-10-30" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Funk feliz: "Sketchbook 2024-11-29" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Synthwave funky: "Sketchbook 2024-05-22" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Folk alegre: "LD 01" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Lounge alegre: "Interior Birdecorator Decorate" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Fiesta de verano: "Have A Great Summer POOL PARTY" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Rock inspirador: "LD 08" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Inspiración orquestal: "LD 06" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Energía total (dance): "Sketchbook 2025-11-13" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Electrónica a tope: "LD 08" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+
+Música: Emotiva
+- Piano cinematográfico: "LD 05" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Recuerdos (piano): "VGMA Challenge 19" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Despedida: "Patreon Challenge 09" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Reflexión: "Sketchbook 2024-10-16" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Amanecer (Grieg): "Peer Gynt Suite No. 1, Op. 46 - I. Morning" — Edvard Grieg (Musopen) — CC0 1.0 — https://archive.org/details/MusopenKickstarterRecordings
+- Recuerdos frágiles: "Fragile Memories" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/fragile-memories-1/
+- Esperanza acústica: "Sketchbook 2024-02-28_02" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+
+Música: Divertida
+- Marcha traviesa: "Quirky Little March" — Ondrosik — CC0 1.0 — https://freemusicarchive.org/music/Ondrosik/enchanted-valley/quirky-little-march/
+- Aventura 8 bits: "Three Red Hearts Princess Quest (No Boing)" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Dulce chiptune: "Three Red Hearts Candy" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Juego retro: "Three Red Hearts Box Jump" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Synth juguetón: "Sketchbook 2024-02-28_01" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+
+Música: Ambiente
+- Espera tranquila: "Sketchbook 2024-09-25" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Lofi lounge: "Sketchbook 2024-12-04" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Jazz funk de fondo: "Sketchbook 2025-11-26" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Blues con washboard: "Washboard Blues" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Recuerdos lofi: "Dusty Memories" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Arrecife de coral: "Seaside CORAL REEF" — tallbeard (Tallbeard Studios) — CC0 1.0 — vía github.com/todd-apptivity/video-background-music
+- Mañana de primavera: "Spring At Last" — HoliznaCC0 — CC0 1.0 — https://freemusicarchive.org/music/holiznacc0/spring-at-last-lofi-tape/spring-at-last/
+
