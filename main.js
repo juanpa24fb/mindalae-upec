@@ -325,6 +325,9 @@ ipcMain.handle('hotkeys:global', (_e, { enabled, keys }) => {
   return { ok, failed };
 });
 
+ipcMain.handle('update:check', () => updater.check(true));
+ipcMain.handle('update:state', () => updater.getState());
+ipcMain.handle('update:install', () => updater.install());
 ipcMain.on('app:close-ready', () => { if (win) { win.__allowClose = true; win.close(); } });
 
 app.whenReady().then(() => {

@@ -80,8 +80,13 @@ async function setBusDevice(id, device, quiet) {
     }
     if (!quiet) setStatus(`Salida de ${c.name}: ${deviceLabel(device)}`);
     if (!quiet && id !== 'M' && device !== 'none' && !routedCount(id)) toast(`Listo. Ahora marca “${id}” en los botones (Editar o “+ Esta categoría”) para que suenen por ${c.name}`);
-  } catch (e) { setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); toast(`⚠ ${c.name}: no se pudo usar esa salida (${e.message})`); }
-  save(); renderMixer();
+  } catch (e) {
+    b.failed = true;
+    // Un bus auxiliar que no pudo abrir su dispositivo se apaga (nunca debe sonar por la salida equivocada)
+    if (id !== 'M' && b.ctx) { voices.filter((v) => v.bus === id).forEach((v) => { v.srcs.forEach((it) => { it.src.onended = null; }); v.srcs = []; removeVoice(v); }); const o = b.ctx; b.ctx = null; o.close().catch(() => {}); }
+    setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); if (!quiet) toast(`⚠ ${c.name}: no se pudo usar esa salida (${e.message})`); return renderMixer(); }
+  b.failed = false; b.sink = device;
+  saveNow(); renderMixer();
 }
 
 // Tono de prueba directo por un bus (para comprobar que el dispositivo suena)
@@ -102,7 +107,7 @@ function setPadBus(pad, id, on) {
   if (on) cur.add(id); else cur.delete(id);
   if (!cur.size) return toast('El botón debe enviar al menos a una salida');
   pad.buses = BUS_IDS.filter((x) => cur.has(x));
-  applySends(pad); save();
+  applySends(pad); saveNow();
 }
 // Ajusta las pistas de lo que ya suena: abre las de los buses nuevos (en el mismo punto) y cierra las quitadas
 function applySends(pad) {
@@ -330,30 +335,30 @@ document.addEventListener('input', (e) => { if (e.target.type === 'range') fillR
 
 function renderMixer() {
   const box = $('strips'); if (!box || !P) return;
-  const sig = JSON.stringify([P.buses, outDevs.map((d) => d.deviceId + d.label), BUS_IDS.map(routedCount), curBank().id]);
+  const sig = JSON.stringify([P.buses, outDevs.map((d) => d.deviceId + d.label), BUS_IDS.map(routedCount), BUS_IDS.map((id) => !!bus[id].failed), curBank().id]);
   if (box.dataset.sig === sig) return;
   box.dataset.sig = sig;
   box.innerHTML = '';
   for (const c of P.buses) {
     const s = document.createElement('div');
-    s.className = 'strip' + (c.device === 'none' || c.mute ? ' off' : ''); s.dataset.bus = c.id;
+    s.className = 'strip' + (c.device === 'none' || c.mute ? ' off' : '') + (bus[c.id].failed ? ' lost' : ''); s.dataset.bus = c.id;
     s.style.setProperty('--bus', BUS_COLORS[c.id]);
     const opts = (c.id === 'M' ? [] : [['none', 'Sin salida (apagado)']]).concat([['', 'Predeterminada del sistema']], outDevs.map((d, i) => [d.deviceId, d.label || 'Salida ' + (i + 1)]));
     const known = opts.some(([v]) => v === c.device);
     s.innerHTML = `<div class="strip-head"><span class="bus-tag" aria-hidden="true">${c.id}</span><input class="bus-name" aria-label="Nombre del bus ${c.id}"></div>
-      <select class="bus-out" aria-label="Dispositivo de salida de ${esc(c.name)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}${known ? '' : `<option value="${esc(c.device)}">Dispositivo no conectado</option>`}</select>
+      <select class="bus-out" aria-label="Dispositivo de salida de ${esc(c.name)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}${known ? '' : `<option value="${esc(c.device)}">⚠ Guardado: dispositivo no conectado</option>`}</select>
       <div class="strip-ctl"><button class="mute${c.mute ? ' on' : ''}" aria-pressed="${!!c.mute}" title="Silenciar ${esc(c.name)}">MUTE</button><button class="test" title="Suena un tono corto por esta salida">Probar</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen de ${esc(c.name)}"><span class="bus-val">${pct(c.vol)}</span></div>
       <div class="meter" aria-hidden="true"><i></i><b></b></div>
       ${c.id === 'M' ? '' : `<div class="strip-foot"><span class="routed${routedCount(c.id) ? '' : ' warn'}">${routedCount(c.id) ? `${routedCount(c.id)} botón(es)` : 'Sin botones'}</span><button class="link send-cat" title="Envía a este bus todos los botones de la categoría abierta (otro clic lo quita)">+ Esta categoría</button></div>`}`;
     const name = s.querySelector('.bus-name'); name.value = c.name;
-    name.onchange = () => { c.name = name.value.trim() || (c.id === 'M' ? 'Master' : 'Bus ' + c.id); save(); renderMixer(); lastNowSig = ''; };
+    name.onchange = () => { c.name = name.value.trim() || (c.id === 'M' ? 'Master' : 'Bus ' + c.id); saveNow(); renderMixer(); lastNowSig = ''; };
     name.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') name.blur(); };
     const sel = s.querySelector('.bus-out'); sel.value = c.device;
     sel.onchange = () => setBusDevice(c.id, sel.value);
     const r = s.querySelector('input[type=range]'); r.value = c.vol; fillRange(r);
     r.oninput = () => { c.vol = +r.value; s.querySelector('.bus-val').textContent = pct(c.vol); applyBus(c.id); if (c.id === 'M') syncMasterUI(); save(); };
-    r.onchange = () => { box.dataset.sig = ''; };
-    s.querySelector('.mute').onclick = () => { c.mute = !c.mute; applyBus(c.id); save(); renderMixer(); };
+    r.onchange = () => { box.dataset.sig = ''; saveNow(); };
+    s.querySelector('.mute').onclick = () => { c.mute = !c.mute; applyBus(c.id); saveNow(); renderMixer(); };
     s.querySelector('.test').onclick = () => testBus(c.id);
     const sc = s.querySelector('.send-cat');
     if (sc) sc.onclick = () => {
@@ -389,6 +394,31 @@ function drawMeters() {
     el.querySelector('b').style.left = `calc(${(b.hold * 100).toFixed(1)}% - 2px)`;
   }
 }
+function renderRouting() {
+  const t = $('routeTable');
+  const state = (pads, id) => { const n = pads.filter((p) => padBuses(p).includes(id)).length; return !pads.length || !n ? '' : n === pads.length ? 'on' : 'some'; };
+  const cell = (key, id, st) => `<td><button class="cell ${st}" data-k="${key}" data-bus="${id}" style="--bus:${BUS_COLORS[id]}" aria-pressed="${st === 'on'}" title="${esc(busCfg(id).name)}">${id}</button></td>`;
+  const all = allPads();
+  t.innerHTML = `<thead><tr><th>Categoría</th>${BUS_IDS.map((id) => `<th><span class="bus-tag" style="--bus:${BUS_COLORS[id]}">${id}</span><small>${esc(busCfg(id).name)}</small></th>`).join('')}</tr></thead><tbody>
+    <tr class="all"><td>Todas las categorías <small class="muted">(${all.length})</small></td>${BUS_IDS.map((id) => cell('*', id, state(all, id))).join('')}</tr>
+    ${P.banks.map((b) => `<tr><td><span class="cname" style="--c:${bankColor(b)}">${svgIcon(bankIcon(b))}${esc(bankLabel(b))} <small>${b.pads.length}</small></span></td>${BUS_IDS.map((id) => cell(b.id, id, state(b.pads, id))).join('')}</tr>`).join('')}</tbody>`;
+  t.querySelectorAll('.cell').forEach((el) => el.onclick = () => {
+    const pads = el.dataset.k === '*' ? allPads() : (P.banks.find((b) => b.id === el.dataset.k) || { pads: [] }).pads;
+    const id = el.dataset.bus, turnOn = !el.classList.contains('on');
+    let kept = 0;
+    for (const p of pads) {
+      const l = new Set(padBuses(p));
+      if (turnOn) l.add(id); else { l.delete(id); if (!l.size) { l.add(id); kept++; } }
+      p.buses = BUS_IDS.filter((x) => l.has(x)); applySends(p);
+    }
+    if (kept) toast(`${kept} botón(es) siguen en ${id}: cada botón necesita al menos una salida`);
+    else if (turnOn && id !== 'M' && !bus[id].ctx) toast(`Ojo: ${busCfg(id).name} aún no tiene dispositivo. Elígelo en Salidas.`);
+    saveNow(); renderRouting(); renderGrid(); renderMixer();
+  });
+}
+$('btnRouting').onclick = () => { renderRouting(); $('dlgRoute').showModal(); };
+$('routeClose').onclick = () => $('dlgRoute').close();
+
 function toggleMixer(force) {
   const show = force === undefined ? $('mixer').hidden : force;
   $('mixer').hidden = !show;
@@ -579,7 +609,7 @@ function updateLoopBadge(el, pad) {
 // Muestra a qué buses va el botón solo si no es el envío normal (solo Master)
 function updateBusBadge(el, pad) {
   const l = padBuses(pad), box = el.querySelector('.busy');
-  box.innerHTML = (l.length === 1 && l[0] === 'M') ? '' : l.map((id) => `<b style="--bus:${BUS_COLORS[id]}">${id}</b>`).join('');
+  box.innerHTML = l.map((id) => `<b style="--bus:${BUS_COLORS[id]}">${id}</b>`).join('');
   box.title = 'Sale por: ' + l.map((id) => busCfg(id).name).join(', ');
 }
 function updatePadEl(pad) { const el = document.querySelector(`.pad[data-id="${pad.id}"]`); if (el) { updateLoopBadge(el, pad); updateBusBadge(el, pad); } }
@@ -1045,13 +1075,14 @@ function clearSearch() { query = ''; $('search').value = ''; $('btnClearSearch')
 $('btnMenu').onclick = (e) => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; };
 document.addEventListener('click', (e) => { if (!$('menu').hidden && !$('menu').contains(e.target)) $('menu').hidden = true; });
 $('menu').addEventListener('click', async (e) => {
-  const act = e.target.dataset && e.target.dataset.act;
+  const btn = e.target.closest && e.target.closest('[data-act]'); const act = btn && btn.dataset.act;
   if (!act) return;
   $('menu').hidden = true;
   if (act === 'add') addSoundsDialog();
   if (act === 'library') window.api.openLibrary();
   if (act === 'credits') window.api.openCredits();
   if (act === 'help') $('dlgHelp').showModal();
+  if (act === 'update') checkUpdates();
   if (act === 'restore') {
     if (!confirm('Se añadirán de nuevo todas las categorías incluidas (tus botones no se borran). ¿Continuar?')) return;
     const banks = (await window.api.restoreLibrary()).map((b) => ({ ...b, pads: b.pads.map(defaults) }));
@@ -1082,7 +1113,19 @@ async function listOutputs() {
   } catch { outDevs = []; }
   renderMixer();
 }
-navigator.mediaDevices && navigator.mediaDevices.addEventListener('devicechange', listOutputs);
+// Al conectar/desconectar un dispositivo: si la salida guardada de un bus vuelve a existir, se reconecta sola
+async function restoreBusDevices(quiet = true) {
+  for (const c of P.buses) {
+    const b = bus[c.id], dflt = c.id === 'M' ? '' : 'none';
+    if (c.device === dflt && !(c.id === 'M' && b.sink && b.sink !== '')) continue;
+    const present = c.device === '' || c.device === 'none' || outDevs.some((d) => d.deviceId === c.device);
+    if (!present) { b.failed = true; continue; }
+    if (b.sink === c.device && b.ctx && !b.failed) continue;
+    await setBusDevice(c.id, c.device, quiet);
+  }
+  renderMixer();
+}
+navigator.mediaDevices && navigator.mediaDevices.addEventListener('devicechange', async () => { await listOutputs(); restoreBusDevices(); });
 
 function defaults(x) { return Object.assign({ id: uid(), name: 'Sonido', file: '', color: '', icon: '', hotkey: '', volume: 1, loop: false, loopCount: 0, loopGap: 0, mode: 'restart', fadeIn: 0, fadeOut: 0, start: 0, end: 0, buses: ['M'] }, x); }
 function normalize(p) {
@@ -1111,7 +1154,7 @@ function initSettingsUI() {
   $('optAnim').checked = P.settings.animations !== false; document.body.classList.toggle('noanim', P.settings.animations === false);
   $('ttsRate').value = P.settings.ttsRate; fillRange($('ttsRate')); $('ttsDuck').checked = !!P.settings.ttsDuck;
   applyMaster(0.01);
-  listOutputs().then(() => { for (const c of P.buses) if (c.device !== (c.id === 'M' ? '' : 'none')) setBusDevice(c.id, c.device, true); });
+  listOutputs().then(() => restoreBusDevices());
   $('mixer').hidden = !P.settings.mixerOpen; $('btnMixer').setAttribute('aria-pressed', String(!!P.settings.mixerOpen));
   loadVoices();
   toggleEdit(); toggleEdit();
@@ -1139,5 +1182,32 @@ async function preloadAll() {
   window.__upec = { get P() { return P; }, playPad, stopAll, go, toggleLoop, get voices() { return voices; }, selectBank }; // para pruebas
 })();
 
-// Avisos de actualización automática (GitHub)
-if (window.api.onUpdateStatus) window.api.onUpdateStatus((t) => { setStatus('⬆ ' + t); if (!t.startsWith('Descargando')) toast('⬆ ' + t); });
+// ======================= Actualizaciones (GitHub) =======================
+let upd = { state: 'idle' }, updAnnounced = '', updManual = false;
+function renderUpdate(st) {
+  upd = st || upd;
+  const b = $('btnUpdate'), tx = $('btnUpdateTx'), v = $('verTag');
+  v.textContent = 'v' + (upd.version || '');
+  $('menuVersion').textContent = `Versión instalada ${upd.version || ''}` + ({ checking: ' · revisando…', none: ' · está al día', error: ` · ${upd.error || 'error'}`, dev: ' · modo desarrollo' }[upd.state] || '');
+  const show = ['available', 'downloading', 'ready'].includes(upd.state);
+  b.hidden = !show; v.classList.toggle('new', show);
+  b.classList.toggle('busy', upd.state === 'downloading');
+  b.disabled = upd.state === 'downloading';
+  if (upd.state === 'downloading') tx.textContent = `Descargando ${upd.latest || ''}… ${upd.percent || 0}%`;
+  else if (upd.state === 'ready') tx.textContent = `Actualizar ahora a ${upd.latest}`;
+  else if (upd.state === 'available') tx.textContent = `Descargar versión ${upd.latest}`;
+  b.title = upd.state === 'ready' ? 'Se guarda todo, se cierra, se instala y se vuelve a abrir solo' : upd.state === 'available' ? 'Abre la página de descarga (Mac)' : '';
+  v.title = show ? `Hay una versión nueva: ${upd.latest}` : 'Buscar actualizaciones';
+  if ((upd.state === 'ready' || upd.state === 'available') && updAnnounced !== upd.latest) { updAnnounced = upd.latest; toast(`⬆ Mindalae UPEC ${upd.latest} lista: pulsa el botón amarillo “${tx.textContent}” cuando quieras`); }
+  if (updManual && ['none', 'error', 'dev'].includes(upd.state)) { updManual = false; toast(upd.state === 'none' ? `✅ Tienes la última versión (${upd.version})` : upd.state === 'dev' ? 'Las actualizaciones solo funcionan en la app instalada' : `⚠ ${upd.error}`); }
+}
+async function checkUpdates() { updManual = true; renderUpdate(Object.assign({}, upd, { state: 'checking' })); renderUpdate(await window.api.updateCheck()); }
+$('btnUpdate').onclick = async () => {
+  if (upd.state === 'ready') {
+    if (voiceGroups().length && !confirm('Hay sonidos reproduciéndose. ¿Actualizar ahora de todos modos? (se detendrán)')) return;
+    await saveNow(); setStatus('Instalando la actualización… el programa se volverá a abrir solo'); window.api.updateInstall();
+  } else if (upd.state === 'available') window.api.updateInstall();
+};
+$('verTag').onclick = checkUpdates;
+window.api.onUpdateState(renderUpdate);
+window.api.updateState().then(renderUpdate);

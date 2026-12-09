@@ -26,5 +26,8 @@ contextBridge.exposeInMainWorld('api', {
   onGlobalHotkey: (cb) => ipcRenderer.on('hotkey:global', (_e, k) => cb(k)),
   onBeforeClose: (cb) => ipcRenderer.on('app:before-close', () => cb()),
   closeReady: () => ipcRenderer.send('app:close-ready'),
-  onUpdateStatus: (cb) => ipcRenderer.on('update:status', (_e, t) => cb(t)),
+  onUpdateState: (cb) => ipcRenderer.on('update:state', (_e, st) => cb(st)),
+  updateCheck: () => ipcRenderer.invoke('update:check'),
+  updateState: () => ipcRenderer.invoke('update:state'),
+  updateInstall: () => ipcRenderer.invoke('update:install'),
 });

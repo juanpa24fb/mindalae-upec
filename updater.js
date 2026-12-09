@@ -1,64 +1,64 @@
 // Actualizaciones automáticas desde GitHub Releases (repositorio público, sin token).
-// La app revisa al abrirse, cada 30 minutos y cada vez que vuelve a tener internet.
-const { app, dialog, net, shell } = require('electron');
+// Revisa al abrirse, cada 5 minutos, cada vez que vuelve el internet y cuando el usuario pulsa
+// "Buscar actualizaciones". No hace falta cerrar el programa para que detecte una versión nueva.
+const { app, net, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 
 const REPO = 'juanpa24fb/mindalae-upec';
 const IS_MAC = process.platform === 'darwin';
-let getWin = () => null, installOnClose = false, notified = '', online = null, busy = false;
+const EVERY_MIN = 5;
+let getWin = () => null, installOnClose = false, online = null, busy = false;
+// Estado que ve la interfaz: idle | checking | none | available | downloading | ready | error | dev
+let state = { state: 'idle', version: app.getVersion(), latest: null, percent: 0, mac: IS_MAC, checkedAt: null, error: null };
 
 autoUpdater.autoDownload = !IS_MAC;          // macOS sin firma de Apple no puede instalarse sola
-autoUpdater.autoInstallOnAppQuit = !IS_MAC;  // Windows: se instala al cerrar la app
+autoUpdater.autoInstallOnAppQuit = !IS_MAC;  // Windows: si no se pulsa "Actualizar ahora", se instala al cerrar
 autoUpdater.allowPrerelease = false;
 autoUpdater.logger = null;
 
-function status(text) {
+function set(patch) {
+  state = Object.assign({}, state, patch);
   const w = getWin();
-  if (w && !w.isDestroyed()) w.webContents.send('update:status', text);
+  if (w && !w.isDestroyed()) w.webContents.send('update:state', state);
 }
 
-async function check() {
-  if (busy || !app.isPackaged) return;
+async function check(manual = false) {
+  if (!app.isPackaged) { set({ state: 'dev', checkedAt: Date.now() }); return state; }
+  if (busy || state.state === 'ready' || state.state === 'downloading') return state;
   busy = true;
-  try { await autoUpdater.checkForUpdates(); } catch { /* sin internet o GitHub no responde: se reintenta luego */ }
+  if (manual || state.state !== 'available') set({ state: 'checking', error: null });
+  try {
+    const r = await autoUpdater.checkForUpdates();
+    // Si no hay versión nueva, 'update-not-available' deja el estado en 'none'
+    if (!r || !r.updateInfo) set({ state: 'none', checkedAt: Date.now() });
+  } catch (e) {
+    set({ state: 'error', checkedAt: Date.now(), error: isOffline() ? 'Sin internet' : 'No se pudo revisar GitHub' });
+  }
   busy = false;
+  return state;
 }
+function isOffline() { try { return !net.isOnline(); } catch { return false; } }
 
-autoUpdater.on('update-available', async (info) => {
-  status(`Nueva versión ${info.version} disponible`);
-  if (!IS_MAC || notified === info.version) return;
-  notified = info.version;
+autoUpdater.on('update-not-available', () => set({ state: 'none', checkedAt: Date.now() }));
+autoUpdater.on('update-available', (info) => set({ state: IS_MAC ? 'available' : 'downloading', latest: info.version, percent: 0, checkedAt: Date.now() }));
+autoUpdater.on('download-progress', (p) => set({ state: 'downloading', percent: Math.round(p.percent) }));
+autoUpdater.on('update-downloaded', (info) => set({ state: 'ready', latest: info.version, percent: 100 }));
+autoUpdater.on('error', () => { if (state.state === 'downloading') set({ state: 'error', error: 'Falló la descarga, se reintentará' }); });
+
+// Botón "Actualizar ahora": Windows reinicia e instala; Mac abre la página de descarga
+function install() {
+  if (IS_MAC) { shell.openExternal(`https://github.com/${REPO}/releases/latest`); return; }
+  if (state.state !== 'ready') return;
+  installOnClose = true;
   const w = getWin();
-  const r = await dialog.showMessageBox(w, {
-    type: 'info', buttons: ['Descargar', 'Más tarde'], defaultId: 0, cancelId: 1,
-    title: 'Actualización disponible',
-    message: `Mindalae UPEC ${info.version} está disponible (tienes la ${app.getVersion()}).`,
-    detail: 'Se abrirá la página de descarga. Abre el .dmg y arrastra la app a Aplicaciones para reemplazar la anterior.',
-  });
-  if (r.response === 0) shell.openExternal(`https://github.com/${REPO}/releases/latest`);
-});
-
-autoUpdater.on('download-progress', (p) => status(`Descargando actualización… ${Math.round(p.percent)} %`));
-
-autoUpdater.on('update-downloaded', async (info) => {
-  status(`Actualización ${info.version} lista: se instalará al cerrar`);
-  if (notified === info.version) return;
-  notified = info.version;
-  const w = getWin();
-  const r = await dialog.showMessageBox(w, {
-    type: 'info', buttons: ['Reiniciar y actualizar', 'Al cerrar la app'], defaultId: 0, cancelId: 1,
-    title: 'Actualización lista',
-    message: `Mindalae UPEC ${info.version} ya se descargó.`,
-    detail: 'Si estás en pleno evento elige "Al cerrar la app": se instalará sola la próxima vez que cierres el programa.',
-  });
-  if (r.response === 0) { installOnClose = true; if (w && !w.isDestroyed()) w.close(); }
-});
+  if (w && !w.isDestroyed()) w.close(); // la ventana guarda el proyecto y luego llama a quit()
+}
 
 function start(winGetter) {
   getWin = winGetter;
-  if (!app.isPackaged) return;
-  setTimeout(check, 5000);
-  setInterval(check, 30 * 60 * 1000);
+  if (!app.isPackaged) { set({ state: 'dev' }); return; }
+  setTimeout(() => check(), 4000);
+  setInterval(() => check(), EVERY_MIN * 60 * 1000);
   // Detecta cuando vuelve el internet y revisa de inmediato
   setInterval(() => {
     const now = net.isOnline();
@@ -73,4 +73,4 @@ function quit() {
   app.quit();
 }
 
-module.exports = { start, quit, check };
+module.exports = { start, quit, check, install, getState: () => state };

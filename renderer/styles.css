@@ -233,10 +233,13 @@ body.has-playing .card h3 .dot{background:var(--y);animation:blink 1s infinite}
 .mixer-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .mixer-head h3{flex:1;margin:0;font-size:13px;letter-spacing:.4px;color:#fff;font-weight:700}
 .mixer-head h3 small{color:var(--mut);font-weight:500}
-.mixer-head .chip{min-height:32px;width:32px}
+.mixer-head .chip{min-height:34px}
+.mixer-head .chip.icon-only{width:34px}
 .strips{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:2px}
 .strip{--bus:var(--y);display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--bus);border-radius:var(--r)}
 .strip.off{opacity:.72}
+.strip.lost{border-color:var(--red);border-left-color:var(--red)}
+.strip.lost .bus-out{border-color:var(--red);color:#ff9ea1}
 .strip-head{display:flex;align-items:center;gap:8px}
 .bus-tag{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--bus);color:#111;font:800 13px var(--mono);flex-shrink:0}
 .bus-name{flex:1;min-width:0;min-height:30px;padding:4px 8px;background:transparent;border-color:transparent;font-weight:700}
@@ -381,3 +384,35 @@ body.noanim *,body.noanim *::before{animation:none!important;transition:none!imp
   .dlg{padding:16px}
   .status #hint{display:none}
 }
+
+/* ---------- Actualizaciones ---------- */
+.update-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r);font-weight:800;color:var(--on-y);background:var(--y);border:2px solid #fff;animation:upd 1.6s ease-in-out infinite}
+.update-btn[hidden]{display:none}
+.update-btn svg{width:18px;height:18px;stroke-width:2.4}
+.update-btn:hover{background:var(--y2)}
+.update-btn.busy{animation:none;border-color:var(--y);background:rgba(255,206,0,.18);color:var(--y);cursor:default}
+@keyframes upd{50%{box-shadow:0 0 0 5px rgba(255,206,0,.35)}}
+.ver{font:600 12px var(--mono);color:var(--mut);padding:2px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.ver:hover{color:var(--y);border-color:var(--y-line)}
+.ver.new{color:var(--on-y);background:var(--y);border-color:var(--y)}
+.status{align-items:center}
+.status .sp{flex:1}
+.menu button span{display:flex;flex-direction:column;line-height:1.2}
+.menu button small{font-size:11.5px}
+
+/* ---------- Matriz de enrutamiento ---------- */
+.route-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:var(--r)}
+.route{border-collapse:collapse;width:100%}
+.route th,.route td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.route th{position:sticky;top:0;background:var(--surface2);z-index:1;font-size:12px;color:var(--mut)}
+.route th .bus-tag{margin:0 auto 2px;width:26px;height:26px}
+.route th small{display:block;font-weight:500;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 auto}
+.route td:first-child,.route th:first-child{text-align:left}
+.route .cname{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.route .cname .ic{width:16px;height:16px;color:var(--c)}
+.route .cname small{color:var(--dim)}
+.route tr.all td{background:var(--y-soft);font-weight:700}
+.route .cell{--bus:var(--y);width:40px;height:34px;border-radius:8px;border:2px solid var(--line2);background:rgba(0,0,0,.25);font:800 12px var(--mono);color:var(--dim)}
+.route .cell:hover{border-color:var(--bus);color:#fff}
+.route .cell.on{background:var(--bus);border-color:var(--bus);color:#111}
+.route .cell.some{border-color:var(--bus);color:var(--bus);border-style:dashed}
