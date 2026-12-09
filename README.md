@@ -3,6 +3,14 @@
 Sistema de efectos de sonido y música para eventos de la Universidad Politécnica Estatal del Carchi (UPEC):
 botones de sonido, música de fondo con bucle, lista de cues, texto a voz y control remoto desde el celular por WiFi.
 
+## Salidas de audio (buses)
+
+Como en vMix: un **Master** y cuatro buses **A–D**, cada uno a un dispositivo distinto (parlantes, HDMI, consola, interfaz o cable virtual como VB-Cable).
+
+1. Pulsa **Salidas** (Ctrl+M) y elige el dispositivo de cada bus.
+2. Marca a qué buses envía cada botón: en **Editar**, con **+ Esta categoría** en el bus, o en vivo con las letras **M A B C D** en *Sonando ahora*.
+3. Por defecto los botones salen solo por el Master; un bus sin botones muestra "Sin botones".
+
 ## Descargar
 
 Ve a **[Releases](https://github.com/juanpa24fb/mindalae-upec/releases/latest)**:

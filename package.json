@@ -1,7 +1,7 @@
 {
   "name": "mindalae-upec",
   "productName": "Mindalae UPEC",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Mindalae UPEC: sistema de efectos de sonido y música para eventos de la UPEC",
   "main": "main.js",
   "author": "Juan Pablo Guama Pérez",

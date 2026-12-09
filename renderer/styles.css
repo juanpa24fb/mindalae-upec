@@ -249,6 +249,12 @@ body.has-playing .card h3 .dot{background:var(--y);animation:blink 1s infinite}
 .mute{min-width:44px;height:30px;border-radius:6px;font:700 11px var(--font);letter-spacing:.5px;color:var(--mut);border:1px solid var(--line2);background:rgba(0,0,0,.25)}
 .mute:hover{color:#fff}
 .mute.on{background:var(--red);border-color:var(--red);color:#fff}
+.strip-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px}
+.strip-foot>*{white-space:nowrap}
+.routed{color:var(--mut)}
+.routed.warn{color:var(--y);font-weight:700}
+.link{color:var(--bus);font-weight:700;font-size:11.5px;min-height:28px;padding:0 6px;border-radius:6px}
+.link:hover{background:rgba(255,255,255,.08)}
 .meter{position:relative;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden}
 .meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#3dd68c 0%,#3dd68c 65%,var(--y) 80%,var(--red) 100%);background-size:var(--mw,200px) 100%}
 .meter b{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;opacity:.8}

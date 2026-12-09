@@ -29,12 +29,13 @@ function makeBus(id) {
   const limiter = ctx.createDynamicsCompressor();
   limiter.threshold.value = -2; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.2;
   const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
-  const b = { id, input, limiter, analyser, el: null, peak: 0, hold: 0 };
+  const b = { id, input, limiter, analyser, dest: null, out: null, peak: 0, hold: 0 };
   if (id === 'M') analyser.connect(ctx.destination);
   else {
-    const dest = ctx.createMediaStreamDestination();
-    analyser.connect(dest);
-    b.el = new Audio(); b.el.srcObject = dest.stream;
+    // El bus sale por su propio AudioContext (mismo mecanismo que el Master: setSinkId),
+    // que recibe el audio del motor principal por un MediaStream
+    b.dest = ctx.createMediaStreamDestination();
+    analyser.connect(b.dest);
   }
   bus[id] = b;
   wireBus(b, true);
@@ -67,9 +68,18 @@ async function setBusDevice(id, device, quiet) {
   const b = bus[id];
   try {
     if (id === 'M') { if (typeof ctx.setSinkId === 'function') await ctx.setSinkId(device || ''); }
-    else if (device === 'none') b.el.pause();
-    else { if (typeof b.el.setSinkId === 'function') await b.el.setSinkId(device || ''); await b.el.play(); }
+    else if (device === 'none') { if (b.out) { const o = b.out; b.out = null; await o.close().catch(() => {}); } }
+    else {
+      if (!b.out) {
+        const o = new AudioContext({ latencyHint: 'interactive' });
+        o.createMediaStreamSource(b.dest.stream).connect(o.destination);
+        b.out = o;
+      }
+      await b.out.setSinkId(device || '');
+      if (b.out.state !== 'running') await b.out.resume();
+    }
     if (!quiet) setStatus(`Salida de ${c.name}: ${deviceLabel(device)}`);
+    if (!quiet && id !== 'M' && device !== 'none' && !routedCount(id)) toast(`Listo. Ahora marca “${id}” en los botones (Editar o “+ Categoría abierta”) para que suenen por ${c.name}`);
   } catch (e) { setStatus(`⚠ No se pudo usar esa salida en ${c.name}: ${e.message}`); }
   save(); renderMixer();
 }
@@ -87,7 +97,7 @@ function applySends(pad) {
   for (const v of voices.filter((x) => x.padId === pad.id)) {
     for (const bid of BUS_IDS) { const s = v.sends[bid].gain; s.cancelScheduledValues(t); s.setValueAtTime(s.value, t); s.linearRampToValueAtTime(on.includes(bid) ? 1 : 0, t + 0.04); }
   }
-  updatePadEl(pad); lastNowSig = ''; changed();
+  updatePadEl(pad); lastNowSig = ''; changed(); renderMixer();
 }
 
 function loadBuffer(file) {
@@ -287,7 +297,7 @@ document.addEventListener('input', (e) => { if (e.target.type === 'range') fillR
 
 function renderMixer() {
   const box = $('strips'); if (!box || !P) return;
-  const sig = JSON.stringify([P.buses, outDevs.map((d) => d.deviceId + d.label)]);
+  const sig = JSON.stringify([P.buses, outDevs.map((d) => d.deviceId + d.label), BUS_IDS.map(routedCount), curBank().id]);
   if (box.dataset.sig === sig) return;
   box.dataset.sig = sig;
   box.innerHTML = '';
@@ -300,7 +310,8 @@ function renderMixer() {
     s.innerHTML = `<div class="strip-head"><span class="bus-tag" aria-hidden="true">${c.id}</span><input class="bus-name" aria-label="Nombre del bus ${c.id}"></div>
       <select class="bus-out" aria-label="Dispositivo de salida de ${esc(c.name)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}${known ? '' : `<option value="${esc(c.device)}">Dispositivo no conectado</option>`}</select>
       <div class="strip-ctl"><button class="mute${c.mute ? ' on' : ''}" aria-pressed="${!!c.mute}" title="Silenciar ${esc(c.name)}">MUTE</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen de ${esc(c.name)}"><span class="bus-val">${pct(c.vol)}</span></div>
-      <div class="meter" aria-hidden="true"><i></i><b></b></div>`;
+      <div class="meter" aria-hidden="true"><i></i><b></b></div>
+      ${c.id === 'M' ? '' : `<div class="strip-foot"><span class="routed${routedCount(c.id) ? '' : ' warn'}">${routedCount(c.id) ? `${routedCount(c.id)} botón(es)` : 'Sin botones'}</span><button class="link send-cat" title="Envía a este bus todos los botones de la categoría abierta (otro clic lo quita)">+ Esta categoría</button></div>`}`;
     const name = s.querySelector('.bus-name'); name.value = c.name;
     name.onchange = () => { c.name = name.value.trim() || (c.id === 'M' ? 'Master' : 'Bus ' + c.id); save(); renderMixer(); lastNowSig = ''; };
     name.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') name.blur(); };
@@ -310,9 +321,17 @@ function renderMixer() {
     r.oninput = () => { c.vol = +r.value; s.querySelector('.bus-val').textContent = pct(c.vol); applyBus(c.id); if (c.id === 'M') syncMasterUI(); save(); };
     r.onchange = () => { box.dataset.sig = ''; };
     s.querySelector('.mute').onclick = () => { c.mute = !c.mute; applyBus(c.id); save(); renderMixer(); };
+    const sc = s.querySelector('.send-cat');
+    if (sc) sc.onclick = () => {
+      const bk = curBank(); const on = bk.pads.every((p) => padBuses(p).includes(c.id));
+      for (const p of bk.pads) { const l = new Set(padBuses(p)); if (on) { l.delete(c.id); if (!l.size) l.add('M'); } else l.add(c.id); p.buses = BUS_IDS.filter((x) => l.has(x)); applySends(p); }
+      save(); box.dataset.sig = ''; renderMixer();
+      toast(on ? `“${bankLabel(bk)}” ya no envía a ${c.name}` : `“${bankLabel(bk)}” ahora envía también a ${c.name}`);
+    };
     box.appendChild(s);
   }
 }
+const routedCount = (id) => allPads().filter((p) => padBuses(p).includes(id)).length;
 function syncMasterUI() {
   const m = busCfg('M'); P.settings.master = m.vol;
   $('master').value = m.vol; fillRange($('master')); $('masterVal').textContent = pct(m.vol);
@@ -386,7 +405,7 @@ function bankGroup(b) {
   return 'MIS CATEGORÍAS';
 }
 
-function selectBank(id) { bankId = id; clearSearch(); renderCats(); renderGrid(true); }
+function selectBank(id) { bankId = id; clearSearch(); renderCats(); renderGrid(true); renderMixer(); }
 
 function renderCats() {
   const nav = $('cats');
